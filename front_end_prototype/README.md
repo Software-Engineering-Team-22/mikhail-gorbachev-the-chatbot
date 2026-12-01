@@ -1,15 +1,24 @@
 ## Run it
 
+Start the backend in one terminal:
+
+```bash
+cd ../backend
+npm start
+```
+
+In another terminal, start the frontend:
+
 ```bash
 npm install
 npm run dev
 ```
 
-Then open the URL Vite prints 
+The backend listens on port 5000. Then open the URL Vite prints. The frontend sends chat requests through the Vite `/api` proxy.
 
 ## What works
 
-- **Chat**: type and press Enter / the ↑ button (disabled while empty). A mock reply appears after a short "typing" delay.
+- **Chat**: type and press Enter / the ↑ button (disabled while empty). The backend selects a reply based on the submitted message.
 - **New conversation**: the welcome screen; "Say hello" or your first message creates a saved conversation.
 - **Conversations drawer**: the "Conversations" button in the header . "Manage" opens History. History and Settings pages have no side bar (use "Back to conversation").
 - **Character panel**: click "Mikhail Gorbachev" in the header.
@@ -25,5 +34,3 @@ Placeholders are shown for now
 
 - `gorbachev.jpg`: portrait (small avatars + large panel image)
 - `user.png`: users avatar
-
-

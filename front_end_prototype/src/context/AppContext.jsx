@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { seedConversations } from '../data/seed'
-import { mockReply, titleFrom, uid } from '../utils'
+import { titleFrom, uid } from '../utils'
 
 const AppContext = createContext(null)
 const STORAGE_KEY = 'converse-prototype-v1'
@@ -103,10 +103,39 @@ export function AppProvider({ children }) {
         appendMessage(id, userMsg)
       }
       setTypingFor(id)
-      setTimeout(() => {
-        appendMessage(id, { id: uid(), role: 'ai', text: mockReply(text) })
-        setTypingFor(null)
-      }, 1100)
+      
+      void (async () => {
+        try {
+          const response = await fetch('http://localhost:5000/api/chat', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ message: text }),
+          })
+
+          if (!response.ok) throw new Error(`Chat request failed with status ${response.status}`)
+
+          const data = await response.json()
+          if (typeof data.reply !== 'string') throw new Error('Chat response did not include a reply')
+
+          appendMessage(id, {
+            id: uid(),
+            role: 'ai',
+            text: data.reply,
+          })
+        } catch (error) {
+          console.error('Error fetching AI response:', error)
+          appendMessage(id, {
+            id: uid(),
+            role: 'ai',
+            text: "Sorry, I couldn't get a response. Please try again.",
+          })
+        } finally {
+          setTypingFor(null)
+        }
+      })()
+      
       return id
     },
     [user, appendMessage],
