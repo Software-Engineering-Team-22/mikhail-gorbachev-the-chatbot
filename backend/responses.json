@@ -1,0 +1,14 @@
+{
+  "hello": {
+    "reply": "Hello!"
+  },
+  "help": {
+    "reply": "Of course!"
+  },
+  "bye": {
+    "reply": "Goodbye! Have a great day."
+  },
+  "default": {
+    "reply": "Testing.."
+  }
+}
