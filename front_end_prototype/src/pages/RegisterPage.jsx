@@ -1,26 +1,45 @@
 import { useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
-import { useApp } from '../context/AppContext'
+import { API_BASE_URL, useApp } from '../context/AppContext'
 import { AccountHeader, BackButton, PrivacyFooter } from '../components/Chrome'
 
 export default function RegisterPage() {
-  const { user, register } = useApp()
+  const { user, authLoading } = useApp()
   const navigate = useNavigate()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [confirm, setConfirm] = useState('')
   const [error, setError] = useState('')
+  const [submitting, setSubmitting] = useState(false)
 
+  if (authLoading) return null
   if (user) return <Navigate to="/" replace />
 
-  // Fake registration: nothing is sent anywhere.
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault()
-    if (!email.includes('@')) return setError('Enter a valid email address.')
+    setError('')
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return setError('Enter a valid email address.')
     if (password.length < 4) return setError('Choose a password with at least 4 characters.')
     if (password !== confirm) return setError('The two passwords do not match.')
-    register(email.trim())
-    navigate('/')
+
+    setSubmitting(true)
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email.trim(), password }),
+      })
+      const data = await response.json()
+      if (!response.ok) {
+        throw new Error(data.error || 'Registration failed.')
+      }
+      navigate('/sign-in')
+    } catch (requestError) {
+      setError(requestError instanceof Error ? requestError.message : 'Registration failed.')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
