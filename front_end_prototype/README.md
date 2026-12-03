@@ -24,9 +24,9 @@ The backend listens on port 5000. Then open the URL Vite prints. The frontend se
 - **Character panel**: click "Mikhail Gorbachev" in the header.
 - **History**: search, select rows, select-all (with mixed state), clear selection, delete with confirmation, success notice.
 - **Account settings**: text size Standard / Large (changes chat text and the preview), sign out, links.
-- **Fake auth**: any email containing `@` and any password signs in; Register works the same. Log out (profile menu or
-  settings) shows the signed-out welcome screen, where chatting works but isn't saved.
-- Data (conversations, account, text size) is stored in `localStorage`. To reset, clear site data.
+- **Accounts**: registration stores a password hash in MongoDB; sign-in checks the email and password against that
+  account. Sign out from the profile menu or settings to switch accounts.
+- Conversations and accounts are stored in MongoDB. Text-size preferences are stored in `localStorage`.
 
 ## Images
 

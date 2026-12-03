@@ -18,11 +18,6 @@ if (process.env.NODE_ENV === "production" && !process.env.JWT_SECRET) {
 }
 const jwtSecret = process.env.JWT_SECRET || "development-only-change-this-secret";
 
-mongoose
-    .connect(mongoUri)
-    .then(() => console.log("MongoDB connected"))
-    .catch((error) => console.error("MongoDB connection failed:", error));
-
 // Configure JSON bodies, cookie parsing, and credentialed frontend requests.
 const app = express();
 app.use(cors({
@@ -33,6 +28,20 @@ app.use(express.json());
 app.use(cookieParser());
 
 const PORT = process.env.PORT || 5000;
+const databaseRoutes = new Set([
+  "/api/register",
+  "/api/auth/me",
+  "/api/login",
+]);
+
+// Do not accept requests until account and conversation storage is available.
+app.use((req, res, next) => {
+  const needsDatabase = databaseRoutes.has(req.path) || req.path.startsWith("/api/conversations");
+  if (needsDatabase && mongoose.connection.readyState !== 1) {
+    return res.status(503).json({ error: "Database is unavailable" });
+  }
+  next();
+});
 
 // Verify the session cookie and attach its user identity to the request.
 const authenticateUser = (req, res, next) => {
@@ -278,6 +287,18 @@ app.post("/api/chat", (req, res) => {
     return res.json(response);
 });
 
-app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
-});
+async function startServer() {
+  try {
+    await mongoose.connect(mongoUri);
+    console.log("MongoDB connected");
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error("MongoDB connection failed; server not started:", error);
+    await mongoose.disconnect();
+    process.exitCode = 1;
+  }
+}
+
+startServer();
