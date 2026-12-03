@@ -14,6 +14,7 @@ export default function HistoryPage() {
   const [selected, setSelected] = useState(() => new Set())
   const [confirming, setConfirming] = useState(false)
   const [notice, setNotice] = useState('')
+  const [deleting, setDeleting] = useState(false)
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -47,11 +48,20 @@ export default function HistoryPage() {
     })
   }
 
-  const confirmDelete = () => {
-    deleteConversations(selectedIds)
-    setNotice(`✓  ${plural(count, 'conversation')} deleted.`)
-    setSelected(new Set())
-    setConfirming(false)
+  const confirmDelete = async () => {
+    if (deleting) return
+    setDeleting(true)
+    setNotice('')
+    try {
+      await deleteConversations(selectedIds)
+      setNotice(`✓  ${plural(count, 'conversation')} deleted.`)
+      setSelected(new Set())
+      setConfirming(false)
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : 'Could not delete conversations.')
+    } finally {
+      setDeleting(false)
+    }
   }
 
   return (
@@ -128,9 +138,9 @@ export default function HistoryPage() {
       {confirming && (
         <ConfirmDialog
           title={`Delete ${plural(count, 'conversation')}?`}
-          confirmLabel="Delete"
+          confirmLabel={deleting ? 'Deleting…' : 'Delete'}
           onConfirm={confirmDelete}
-          onCancel={() => setConfirming(false)}
+          onCancel={() => !deleting && setConfirming(false)}
         >
           <p>Are you sure you want to delete {count === 1 ? 'this conversation' : `these ${count} conversations`}?</p>
           <p>This cannot be undone.</p>

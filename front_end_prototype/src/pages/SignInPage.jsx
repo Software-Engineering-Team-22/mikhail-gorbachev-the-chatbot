@@ -1,26 +1,49 @@
 import { useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
-import { useApp } from '../context/AppContext'
+import { API_BASE_URL, useApp } from '../context/AppContext'
 import { AccountHeader, BackButton, PrivacyFooter } from '../components/Chrome'
 
 export default function SignInPage() {
-  const { user, signIn } = useApp()
+  const { user, signIn, authLoading } = useApp()
   const navigate = useNavigate()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
+  const [submitting, setSubmitting] = useState(false)
 
+  if (authLoading) return null
   if (user) return <Navigate to="/" replace />
 
-  // Fake sign in: any email address + any password works.
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault()
-    if (!email.includes('@') || !password) {
+    setError('')
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) || !password) {
       setError('Enter a valid email address and your password.')
       return
     }
-    signIn(email.trim())
-    navigate('/')
+
+    setSubmitting(true)
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ email: email.trim(), password }),
+      })
+
+      const data = await response.json()
+      if (!response.ok) {
+        throw new Error(data.error || 'Login failed.')
+      }
+
+      await signIn({ id: data.userId, email: data.email })
+      navigate('/')
+    } catch (requestError) {
+      setError(requestError instanceof Error ? requestError.message : 'Login failed.')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -38,18 +61,18 @@ export default function SignInPage() {
           <form className="card form" onSubmit={submit} noValidate>
             <label className="field">
               <span>Email address</span>
-              <input type="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
+              <input type="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" disabled={submitting} />
             </label>
             <label className="field">
               <span>Password</span>
-              <input type="password" placeholder="Enter your password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" />
+              <input type="password" placeholder="Enter your password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" disabled={submitting} />
             </label>
             {error && <p className="form__error" role="alert">{error}</p>}
             <a href="#" className="form__forgot" onClick={(e) => e.preventDefault()}>
               Forgot your password?
             </a>
-            <button type="submit" className="btn btn--primary btn--block">
-              Sign in
+            <button type="submit" className="btn btn--primary btn--block" disabled={submitting}>
+              {submitting ? 'Signing in…' : 'Sign in'}
             </button>
           </form>
 
