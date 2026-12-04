@@ -82,7 +82,7 @@ The frontend communicates with the backend through Vite's `/api` proxy.
 ## Technologies Used
 
 - **Frontend:** Vite
-- **Backend:** Node.js
+- **Backend:** Node.js, Express.js
 - **Database:** MongoDB Atlas
 - **Authentication:** JSON Web Tokens (JWT)
 - **Password Security:** bcrypt hashing
@@ -94,7 +94,6 @@ The frontend communicates with the backend through Vite's `/api` proxy.
 MongoDB Atlas is used to store user credentials and account information. Passwords are hashed using bcrypt before being stored, rather than saving them as plain text.
 
 Browser `localStorage` is used to store:
-- Conversations
 - Account-related preferences
 - Text size settings
 
