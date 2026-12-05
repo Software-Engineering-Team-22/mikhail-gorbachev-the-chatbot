@@ -269,13 +269,30 @@ app.delete("/api/conversations/:id", authenticateUser, async (req, res) => {
 // Return a configured reply for the submitted chat message.
 app.post("/api/chat", (req, res) => {
     const { message } = req.body;
+
     if (typeof message !== "string" || !message.trim()) {
-        return res.status(400).json({ error: "A non-empty message is required." });
+        return res.status(400).json({
+            error: "A non-empty message is required."
+        });
     }
 
     const userMessage = message.toLowerCase().trim();
-    const response = responses[userMessage] || responses.default;
-    return res.json(response);
+    const possibleResponses = responses[userMessage] || responses.default;
+
+    const random = Math.random();
+    let cumulativeProbability = 0;
+
+    for (const response of possibleResponses) {
+        cumulativeProbability += response.probability;
+
+        if (random < cumulativeProbability) {
+            return res.json({ reply: response.reply });
+        }
+    }
+
+    return res.json({
+        reply: possibleResponses[possibleResponses.length - 1].reply
+    });
 });
 
 app.listen(PORT, () => {
