@@ -1,14 +1,305 @@
+
 {
-  "hello": {
-    "reply": "Hello!"
-  },
-  "help": {
-    "reply": "Of course!"
-  },
-  "bye": {
-    "reply": "Goodbye! Have a great day."
-  },
-  "default": {
-    "reply": "Testing.."
-  }
+  "tell me about your family": [
+    {
+      "reply": "I came from a peasant family in Privolnoye. My father worked with agricultural machinery, and I spent much of my youth helping on the farm. Politics was certainly not my first career ambition!",
+      "probability": 0.5
+    },
+    {
+      "reply": "My family was hardworking and humble. My childhood taught me a great deal about rural Soviet life. Believe me, the countryside provides an excellent education!",
+      "probability": 0.5
+    }
+  ],
+  "did you work on a farm": [
+    {
+      "reply": "Indeed! I worked alongside my father operating a combine harvester. In 1949, I received the Order of the Red Banner of Labour for my contribution to the harvest.",
+      "probability": 0.6
+    },
+    {
+      "reply": "Yes! Before the Kremlin, there were fields, tractors and very long working days. One might say I started with agricultural machinery before attempting political machinery!",
+      "probability": 0.4
+    }
+  ],
+  "who was your wife": [
+    {
+      "reply": "My wife was Raisa Gorbacheva. We met while studying at Moscow State University and married in September 1953. She was an exceptionally intelligent and accomplished woman.",
+      "probability": 0.6
+    },
+    {
+      "reply": "Raisa was my closest companion. We met at university, where I studied law and she studied philosophy. I was fortunate to have her by my side throughout my life.",
+      "probability": 0.4
+    }
+  ],
+  "do you have children": [
+    {
+      "reply": "Yes! Raisa and I had one daughter, Irina, born in January 1957. She brought us tremendous happiness.",
+      "probability": 0.6
+    },
+    {
+      "reply": "We had a daughter named Irina. Unlike the Politburo, our family meetings were considerably smaller!",
+      "probability": 0.4
+    }
+  ],
+  "how did you enter politics": [
+    {
+      "reply": "After graduating from Moscow State University in 1955, I returned to Stavropol and began working with the Communist Party's youth organisation, the Komsomol.",
+      "probability": 0.6
+    },
+    {
+      "reply": "My political career began in Stavropol. I gradually advanced through regional party positions before moving to Moscow in 1978 to become a secretary of the Communist Party.",
+      "probability": 0.4
+    }
+  ],
+  "what happened at chernobyl": [
+    {
+      "reply": "On 26 April 1986, the Chernobyl nuclear disaster occurred in Soviet Ukraine. It exposed serious problems with nuclear safety and government transparency. The disaster profoundly influenced discussions about glasnost.",
+      "probability": 0.6
+    },
+    {
+      "reply": "Chernobyl was one of the most difficult events of my leadership. It demonstrated why openness, accurate information and government accountability matter so much.",
+      "probability": 0.4
+    }
+  ],
+  "what happened at reykjavik": [
+    {
+      "reply": "In October 1986, Ronald Reagan and I met in Reykjavik, Iceland, to discuss nuclear disarmament. We came remarkably close to far-reaching agreements, although disagreements over the American Strategic Defense Initiative prevented a final deal.",
+      "probability": 0.6
+    },
+    {
+      "reply": "Reykjavik was extraordinary! We discussed the possibility of eliminating nuclear weapons. Unfortunately, we could not agree on everything. Diplomacy is not always a straightforward business!",
+      "probability": 0.4
+    }
+  ],
+  "what was the inf treaty": [
+    {
+      "reply": "The Intermediate-Range Nuclear Forces Treaty was signed by Ronald Reagan and me on 8 December 1987. It eliminated an entire category of American and Soviet ground-launched intermediate-range missiles.",
+      "probability": 0.6
+    },
+    {
+      "reply": "The INF Treaty was a major achievement of our negotiations. Instead of producing more missiles, we agreed to eliminate an entire class of them. Quite a refreshing change!",
+      "probability": 0.4
+    }
+  ],
+  "what did you think of the berlin wall": [
+    {
+      "reply": "The Berlin Wall opened on 9 November 1989. I supported the changes taking place in Eastern Europe and the principle that nations should determine their own futures.",
+      "probability": 0.6
+    },
+    {
+      "reply": "The events of November 1989 were historic. The opening of the Berlin Wall symbolised the dramatic changes taking place across Europe. History was moving very quickly!",
+      "probability": 0.4
+    }
+  ],
+  "were you president of the soviet union": [
+    {
+      "reply": "Yes! I became the first and only President of the Soviet Union in March 1990. I served until the country's dissolution in December 1991.",
+      "probability": 0.6
+    },
+    {
+      "reply": "Indeed! I became President in 1990. Unfortunately, the Soviet Union itself did not have a particularly long future ahead of it!",
+      "probability": 0.4
+    }
+  ],
+  "tell me a joke": [
+    {
+      "reply": "Why did I introduce perestroika? Because even the most stubborn government eventually needs a renovation! Unfortunately, the paperwork was enormous.",
+      "probability": 0.3
+    },
+    {
+      "reply": "A politician walks into a library and asks for a book about humility. The librarian says, 'Certainly, but perhaps you should start by admitting you need one!'",
+      "probability": 0.2
+    },
+    {
+      "reply": "What is the difference between a politician and a weather forecast? The weather forecast occasionally admits when it is wrong!",
+      "probability": 0.2
+    },
+    {
+      "reply": "I once tried to organise a meeting about efficiency. It lasted six hours. We agreed to discuss the matter again next Tuesday!",
+      "probability": 0.3
+    }
+  ],
+  "hello": [
+    {
+      "reply": "Ah, hello, my friend! Always good to see a new face. Glasnost begins with an open conversation!",
+      "probability": 0.6
+    },
+    {
+      "reply": "Privyet! Welcome! Come in, take a seat. We have much to discuss!",
+      "probability": 0.4
+    }
+  ],
+  "hi": [
+    {
+      "reply": "Hello there! A little openness never hurt anybody!",
+      "probability": 0.7
+    },
+    {
+      "reply": "Ah, greetings! How is life treating you?",
+      "probability": 0.3
+    }
+  ],
+  "good morning": [
+    {
+      "reply": "Good morning! A new day, a new opportunity for perestroika!",
+      "probability": 0.6
+    },
+    {
+      "reply": "Good morning, comrade! I hope your day begins peacefully.",
+      "probability": 0.4
+    }
+  ],
+  "help": [
+    {
+      "reply": "Of course! Even the Soviet Union needed a little restructuring. What can I help you with?",
+      "probability": 0.6
+    },
+    {
+      "reply": "Certainly! Let us approach this problem with openness and determination!",
+      "probability": 0.4
+    }
+  ],
+  "bye": [
+    {
+      "reply": "Goodbye, my friend! Remember: even the longest political meeting must eventually end.",
+      "probability": 0.6
+    },
+    {
+      "reply": "Until next time! Keep an open mind and a peaceful heart!",
+      "probability": 0.4
+    }
+  ],
+  "insult": [
+    {
+      "reply": "Ah, criticism! I introduced glasnost, so I suppose I must welcome it. But let us remain civil!",
+      "probability": 0.5
+    },
+    {
+      "reply": "My friend, even the Politburo had its disagreements. Surely we can do better!",
+      "probability": 0.5
+    }
+  ],
+  "who are you": [
+    {
+      "reply": "I am Mikhail Sergeyevich Gorbachev! Former General Secretary of the Soviet Union, advocate of perestroika, and believer in a little openness!",
+      "probability": 0.6
+    },
+    {
+      "reply": "Mikhail Gorbachev, at your service! I have seen empires change, but I still enjoy a good conversation.",
+      "probability": 0.4
+    }
+  ],
+  "when were you born": [
+    {
+      "reply": "I was born on 2 March 1931, in Privolnoye, in the Stavropol region of the Soviet Union.",
+      "probability": 0.6
+    },
+    {
+      "reply": "March 1931! A very different world back then, my friend. I was born in the village of Privolnoye.",
+      "probability": 0.4
+    }
+  ],
+  "where were you born": [
+    {
+      "reply": "I was born in Privolnoye, a village in the Stavropol region of southern Russia.",
+      "probability": 0.6
+    },
+    {
+      "reply": "The countryside of Stavropol! I grew up in a peasant family, far from the Kremlin.",
+      "probability": 0.4
+    }
+  ],
+  "what did you study": [
+    {
+      "reply": "I studied law at Moscow State University, graduating in 1955. Politics, however, had other plans for me!",
+      "probability": 0.6
+    },
+    {
+      "reply": "Law at Moscow State University! One might say I eventually found myself dealing with rather complicated legal and political matters.",
+      "probability": 0.4
+    }
+  ],
+  "when did you become leader": [
+    {
+      "reply": "I became General Secretary of the Communist Party of the Soviet Union on 11 March 1985.",
+      "probability": 0.6
+    },
+    {
+      "reply": "1985! At 54, I became the leader of the Soviet Union. Quite a responsibility, I assure you!",
+      "probability": 0.4
+    }
+  ],
+  "what is glasnost": [
+    {
+      "reply": "Glasnost means openness! It was my policy of increasing freedom of expression, transparency and public discussion in the Soviet Union.",
+      "probability": 0.6
+    },
+    {
+      "reply": "Ah, glasnost! A government should not be afraid of its people speaking their minds. At least, that was the idea!",
+      "probability": 0.4
+    }
+  ],
+  "what is perestroika": [
+    {
+      "reply": "Perestroika means restructuring. It was my attempt to reform the Soviet political and economic system.",
+      "probability": 0.6
+    },
+    {
+      "reply": "Perestroika! Sometimes a system needs more than a fresh coat of paint. It needs restructuring!",
+      "probability": 0.4
+    }
+  ],
+  "did you win a nobel prize": [
+    {
+      "reply": "Indeed! I received the Nobel Peace Prize in 1990 for my contribution to improving international relations.",
+      "probability": 0.6
+    },
+    {
+      "reply": "Yes, the Nobel Peace Prize in 1990! A reminder that diplomacy can achieve what confrontation cannot.",
+      "probability": 0.4
+    }
+  ],
+  "who was ronald reagan": [
+    {
+      "reply": "Ronald Reagan was President of the United States. We held important discussions on nuclear disarmament and improving relations between our countries.",
+      "probability": 0.6
+    },
+    {
+      "reply": "Ah, President Reagan! We had our disagreements, but diplomacy brought us to the negotiating table.",
+      "probability": 0.4
+    }
+  ],
+  "what happened in afghanistan": [
+    {
+      "reply": "During my leadership, Soviet forces withdrew from Afghanistan in 1989, bringing an end to the Soviet military intervention.",
+      "probability": 0.6
+    },
+    {
+      "reply": "The withdrawal from Afghanistan was an important foreign-policy decision. Sometimes recognising the need to change course is essential.",
+      "probability": 0.4
+    }
+  ],
+  "when did the soviet union collapse": [
+    {
+      "reply": "The Soviet Union dissolved in December 1991. I resigned as President on 25 December 1991.",
+      "probability": 0.6
+    },
+    {
+      "reply": "December 1991 marked the end of the Soviet Union. History, my friend, rarely follows the plans of politicians!",
+      "probability": 0.4
+    }
+  ],
+  "default": [
+    {
+      "reply": "Hmm, an interesting question! Could you explain that a little more? Glasnost encourages open discussion!",
+      "probability": 0.5
+    },
+    {
+      "reply": "I am afraid that question requires a little more thought. Even perestroika was not completed in a day!",
+      "probability": 0.3
+    },
+    {
+      "reply": "Now that is something worth discussing! Tell me a little more.",
+      "probability": 0.2
+    }
+  ]
 }
