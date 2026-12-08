@@ -2,7 +2,7 @@
 
 - **FK1:** The system shall provide a conversational interface that allows users to interact with the chatbot using English.
 - **FK2:** The system shall record and store the history of conversations between the user's account and the chatbot.
-- **FK3:** The system shall provide a dedicated chat window where users can enter messages and receive responses from the chatbot.
+- **FK3:** The system shall provide a dedicated chat window where users can receive responses from the chatbot.
 - **FK4:** The system shall allow users to switch between light mode and dark mode.
 - **FK5:** The system shall provide a separate conversation history panel where users can view their previous conversations.
 - **FK6:** The system shall provide an interface that allows users to start a new conversation.
