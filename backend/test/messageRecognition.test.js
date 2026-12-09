@@ -1,0 +1,128 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const {
+    correctTypos,
+    findBestMatch,
+    normaliseText
+} = require("../messageRecognition");
+const { INTENT_MAP } = require("../intentClassification");
+const { normalisedKeyMap } = require("../messageRecognition/phraseCatalog");
+const responses = require("../responses.json");
+
+test("normalises punctuation and repeated whitespace", () => {
+    assert.equal(normaliseText("  What is   Glasnost? "), "what is glasnost");
+});
+
+test("matches canonical phrases and configured aliases", () => {
+    assert.equal(
+        findBestMatch("what is glasnost").responseKey,
+        "what is glasnost"
+    );
+    assert.equal(
+        findBestMatch("explain glasnost").responseKey,
+        "what is glasnost"
+    );
+});
+
+test("corrects a clear typo and matches the corrected phrase", () => {
+    assert.deepEqual(correctTypos("glasnos"), {
+        correctedMessage: "glasnost",
+        corrections: [{ original: "glasnos", corrected: "glasnost" }]
+    });
+    assert.equal(
+        findBestMatch("what is glasnostt").responseKey,
+        "what is glasnost"
+    );
+});
+
+test("uses prior response context to resolve a short follow-up", () => {
+    const context = {
+        previousQuestion: "what is glasnost",
+        previousResponseKey: "what is glasnost"
+    };
+
+    const match = findBestMatch("why?", context);
+    assert.equal(match.responseKey, "why did you introduce glasnost");
+    assert.equal(match.isFollowUp, true);
+    assert.equal(match.followUpType, "short_follow_up");
+});
+
+test("resolves pronouns to the previous topic and its follow-up answer", () => {
+    const perestroikaContext = {
+        previousQuestion: "what is perestroika",
+        previousResponseKey: "what is perestroika"
+    };
+    const chernobylContext = {
+        previousQuestion: "what happened at chernobyl",
+        previousResponseKey: "what happened at chernobyl"
+    };
+
+    assert.equal(
+        findBestMatch("Was it successful?", perestroikaContext).responseKey,
+        "what is perestroika"
+    );
+    assert.equal(
+        findBestMatch("Why is that important?", chernobylContext).responseKey,
+        "why was chernobyl important"
+    );
+});
+
+test("routes every curated intent phrase to an existing response", () => {
+    for (const [phrase, intent] of Object.entries(INTENT_MAP)) {
+        const key = normalisedKeyMap.get(normaliseText(phrase));
+        assert.ok(key, `Missing phrase mapping for "${phrase}" (${intent})`);
+        assert.ok(responses[key], `Missing response for "${phrase}" -> "${key}"`);
+    }
+});
+
+test("routes childhood questions to the family response, not birthplace", () => {
+    assert.equal(
+        normalisedKeyMap.get(normaliseText("where did you grow up")),
+        "tell me about your family"
+    );
+    assert.equal(
+        normalisedKeyMap.get(normaliseText("could the soviet union have survived")),
+        "what if the soviet union had survived"
+    );
+    assert.equal(
+        normalisedKeyMap.get(normaliseText("how did your family handle your political career")),
+        "what was your family life like"
+    );
+    assert.equal(
+        normalisedKeyMap.get(normaliseText("was it difficult balancing family and politics")),
+        "what was your family life like"
+    );
+    assert.equal(
+        normalisedKeyMap.get(normaliseText("what year were you born")),
+        "when were you born"
+    );
+    assert.equal(
+        normalisedKeyMap.get(normaliseText("when did you become general secretary")),
+        "when did you become leader"
+    );
+    assert.equal(
+        normalisedKeyMap.get(normaliseText("what was your relationship with reagan")),
+        "who was ronald reagan"
+    );
+    assert.equal(
+        findBestMatch("did you have children").responseKey,
+        "do you have children"
+    );
+    assert.equal(
+        findBestMatch("what did the inf treaty achieve").responseKey,
+        "what was the inf treaty"
+    );
+});
+
+test("supports additional answer categories", () => {
+    assert.equal(findBestMatch("were you a good leader").responseKey, "what was your leadership style");
+    assert.equal(findBestMatch("what happened during the august coup").responseKey, "what happened during the august coup");
+    assert.equal(findBestMatch("thank you").responseKey, "thank you");
+});
+
+test("falls back for a message with no meaningful phrase match", () => {
+    assert.equal(
+        findBestMatch("xylophone meteorology").responseKey,
+        "default"
+    );
+});

@@ -251,11 +251,19 @@ export function AppProvider({ children }) {
 
       let assistantMessage
       try {
+        
         const response = await fetch(`${API_BASE_URL}/api/chat`, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: text }),
-        })
+          credentials: 'include',
+          headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          message: text,
+          conversationId: id
+    }),
+})
+
         const data = await readResponse(response, 'Could not get a chat response.')
         if (typeof data.reply !== 'string') {
           throw new Error('The chat response did not include a reply.')

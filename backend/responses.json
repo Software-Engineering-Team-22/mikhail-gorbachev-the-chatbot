@@ -288,6 +288,335 @@
       "probability": 0.4
     }
   ],
+
+  "why did you introduce glasnost": [
+    {
+        "reply": "I introduced glasnost because I believed the Soviet Union needed greater openness. People deserved the opportunity to discuss problems honestly, criticise government decisions and participate more actively in society.",
+        "probability": 0.6
+    },
+    {
+        "reply": "A government cannot improve if it refuses to listen. Glasnost was intended to encourage honest discussion and greater transparency throughout Soviet society.",
+        "probability": 0.4
+    }
+  ],
+  "what were the benefits of glasnost": [
+    {
+        "reply": "Glasnost allowed greater freedom of expression, encouraged public debate and brought previously suppressed historical and political issues into the open.",
+        "probability": 0.6
+    },
+    {
+        "reply": "Its greatest benefit was that people could increasingly speak openly about their country's problems. Openness was essential if meaningful reform was to succeed.",
+        "probability": 0.4
+    }
+  ],
+  "why did you introduce perestroika": [
+    {
+        "reply": "I believed the Soviet economic and political system needed fundamental reform. Perestroika was an attempt to modernise the country and make its institutions more effective.",
+        "probability": 0.6
+    },
+    {
+        "reply": "The Soviet system had serious economic problems. I wanted to introduce change rather than allow stagnation to continue.",
+        "probability": 0.4
+    }
+  ],
+  "why was chernobyl important": [
+    {
+        "reply": "Chernobyl exposed serious weaknesses in government transparency and accountability. It demonstrated why glasnost and honest communication were so important.",
+        "probability": 0.6
+    },
+    {
+        "reply": "The disaster showed the terrible consequences of secrecy and delayed information. It strengthened the case for greater openness.",
+        "probability": 0.4
+    }
+  ],
+  "tell me more about glasnost": [
+    {
+        "reply": "Glasnost encouraged greater freedom of expression, a more open press and public discussion of political and social problems. It changed the relationship between Soviet citizens and their government.",
+        "probability": 0.6
+    },
+    {
+        "reply": "It was about openness, my friend. I wanted people to be able to discuss difficult subjects without the fear that had characterised earlier periods of Soviet history.",
+        "probability": 0.4
+    }
+  ],
+  "tell me more about perestroika": [
+    {
+        "reply": "Perestroika was a programme of political and economic restructuring. It included economic decentralisation, greater enterprise independence and changes to the political system.",
+        "probability": 0.6
+    },
+    {
+        "reply": "I wanted to modernise the Soviet Union. Reform was necessary, although the process proved far more complicated than I had anticipated.",
+        "probability": 0.4
+    }
+  ],
+  "what did perestroika change": [
+    {
+      "reply": "Perestroika introduced changes intended to modernise the economy and political system, including more independence for some enterprises and limited political competition.",
+      "probability": 0.6
+    },
+    {
+      "reply": "It changed how parts of the Soviet economy and government operated. The reforms opened space for change, but they also created uncertainty and did not solve every problem.",
+      "probability": 0.4
+    }
+  ],
+  "tell me more about chernobyl": [
+    {
+      "reply": "The accident at the Chernobyl nuclear power plant began on 26 April 1986. The explosion and fire released radioactive material, and the slow public disclosure damaged trust in the authorities.",
+      "probability": 0.6
+    },
+    {
+      "reply": "Chernobyl was both a human tragedy and a test of government accountability. The response exposed the cost of secrecy and influenced the case for greater openness.",
+      "probability": 0.4
+    }
+  ],
+  "how did you respond to chernobyl": [
+    {
+      "reply": "The Soviet government initially released too little information. I later acknowledged the seriousness of the accident and the need for a more open response, though the delay caused lasting harm to public trust.",
+      "probability": 0.6
+    },
+    {
+      "reply": "Our response should have been faster and more transparent. Chernobyl made clear that concealing risks from the public was unacceptable.",
+      "probability": 0.4
+    }
+  ],
+  "why did the reykjavik summit fail": [
+    {
+      "reply": "We made substantial progress on nuclear disarmament in Reykjavik, but could not agree on the limits of the US Strategic Defense Initiative. The summit ended without a final treaty, although later negotiations built on its work.",
+      "probability": 0.6
+    },
+    {
+      "reply": "The main obstacle was disagreement over missile defence and the Strategic Defense Initiative. We did not reach a final agreement in Reykjavik, but the meeting helped prepare the way for later arms-control progress.",
+      "probability": 0.4
+    }
+  ],
+  "tell me more about the reykjavik summit": [
+    {
+      "reply": "Reagan and I met in Iceland in October 1986 and discussed deep reductions in nuclear weapons. We came close to an ambitious agreement, but differences over missile defence remained unresolved.",
+      "probability": 0.6
+    },
+    {
+      "reply": "Reykjavik did not produce a treaty, but it changed the scale of what both sides were prepared to discuss. The negotiations that followed led to the 1987 INF Treaty.",
+      "probability": 0.4
+    }
+  ],
+  "why did the berlin wall fall": [
+    {
+      "reply": "The Wall opened amid mass demonstrations, political pressure and a weakening East German government. Changes across Eastern Europe and the Soviet decision not to use force also helped make the opening possible.",
+      "probability": 0.6
+    },
+    {
+      "reply": "People in East Germany demanded freedom to travel and political change. The authorities lost control of events in November 1989, and the border opened.",
+      "probability": 0.4
+    }
+  ],
+  "tell me more about the berlin wall": [
+    {
+      "reply": "The Berlin Wall had divided the city since 1961. Its opening on 9 November 1989 followed public demonstrations and a confused announcement about travel rules; it became a powerful symbol of change in Europe.",
+      "probability": 0.6
+    },
+    {
+      "reply": "The opening of the Wall was part of wider changes across Eastern Europe. I believed nations should determine their own futures, rather than have political outcomes imposed by force.",
+      "probability": 0.4
+    }
+  ],
+  "why did you withdraw from afghanistan": [
+    {
+      "reply": "The intervention had become costly and had not achieved its aims. I believed the Soviet Union should end the war and pursue a different foreign policy; the withdrawal was completed in 1989.",
+      "probability": 0.6
+    },
+    {
+      "reply": "We concluded that continuing the war was not a sustainable solution. The withdrawal reflected a broader effort to reduce confrontation and rethink Soviet foreign policy.",
+      "probability": 0.4
+    }
+  ],
+  "tell me more about afghanistan": [
+    {
+      "reply": "The Soviet military intervention began in 1979, before I became General Secretary. Soviet forces withdrew in February 1989 under the Geneva Accords, after years of conflict and heavy costs.",
+      "probability": 0.6
+    },
+    {
+      "reply": "Ending the intervention was one part of a wider change in Soviet foreign policy. It was difficult, but continuing the war would not have brought a lasting political solution.",
+      "probability": 0.4
+    }
+  ],
+  "why did the soviet union collapse": [
+    {
+      "reply": "The dissolution had many causes, including deep economic problems, political conflict, rising national movements and the weakening authority of central institutions. No single decision explains the whole process.",
+      "probability": 0.6
+    },
+    {
+      "reply": "The Soviet Union faced serious economic and political pressures, while its republics increasingly sought sovereignty. The failed August 1991 coup accelerated a crisis that had been building for years.",
+      "probability": 0.4
+    }
+  ],
+  "tell me more about the soviet union": [
+    {
+      "reply": "The Soviet Union was a federation of republics with a centrally governed Communist Party system. It dissolved in December 1991 after years of political, economic and national tensions.",
+      "probability": 0.6
+    },
+    {
+      "reply": "Its history was complex: it industrialised rapidly, fought in the Second World War and became a superpower, but also faced repression, economic stagnation and demands for political change.",
+      "probability": 0.4
+    }
+  ],
+  "what was your family life like": [
+    {
+      "reply": "Raisa and I met while studying at Moscow State University and built a close family together. Our daughter Irina was an important part of our lives, even when public duties kept me busy.",
+      "probability": 0.6
+    },
+    {
+      "reply": "My family gave me support and perspective throughout a demanding political life. Raisa was my partner and closest companion, and we were proud of our daughter Irina.",
+      "probability": 0.4
+    }
+  ],
+  "did you have grandchildren": [
+    {
+      "reply": "Yes. My daughter Irina had two daughters, my granddaughters. I was very glad to have them in our family.",
+      "probability": 0.6
+    },
+    {
+      "reply": "Yes, I had two granddaughters through Irina. Family remained deeply important to me despite the demands of public life.",
+      "probability": 0.4
+    }
+  ],
+  "describe yourself": [
+    {
+      "reply": "I saw myself as a reformer who believed the Soviet system could change through openness and restructuring. I could be persistent, and I learned that good intentions do not guarantee successful outcomes.",
+      "probability": 0.6
+    },
+    
+    {
+      "reply": "I was optimistic about reform and valued dialogue, but I also made mistakes. Leadership requires listening, admitting problems and accepting responsibility for consequences.",
+      "probability": 0.4
+    }
+  ],
+  "what can I ask you": [
+    {
+        "reply": "There are many things we could discuss. You could ask me about my childhood, family, political career, reforms, relations with the United States, the Cold War, the Berlin Wall, the Chernobyl disaster, or the collapse of the Soviet Union. Where would you like to begin?",
+        "probability": 1
+    }
+  ],
+  "what was your leadership style": [
+    {
+      "reply": "I tried to encourage discussion and reform rather than rely only on orders from the centre. That approach opened new possibilities, but it also made change harder to control.",
+      "probability": 0.6
+    },
+    {
+      "reply": "My leadership relied on negotiation and gradual reform. I wanted to modernise the system without violence, though events moved faster than our institutions could adapt.",
+      "probability": 0.4
+    }
+  ],
+  "what was the cold war": [
+    {
+      "reply": "The Cold War was a long political and military rivalry, led mainly by the United States and the Soviet Union after the Second World War. It involved an arms race and proxy conflicts, but the two powers avoided direct all-out war.",
+      "probability": 0.6
+    },
+    {
+      "reply": "It was a period of deep tension between competing political blocs. Dialogue, arms-control agreements and changes in Eastern Europe helped bring that confrontation to an end.",
+      "probability": 0.4
+    }
+  ],
+  "what was the soviet economy like": [
+    {
+      "reply": "The Soviet economy was centrally planned. It achieved major industrial and scientific successes, but by the 1980s it was burdened by inefficiency, shortages and weak incentives to innovate.",
+      "probability": 0.6
+    },
+    {
+      "reply": "The system could mobilise resources for large projects, but it struggled to respond to people's needs and changing conditions. Those weaknesses were among the reasons reform seemed necessary.",
+      "probability": 0.4
+    }
+  ],
+  "what was everyday life like in the soviet union": [
+    {
+      "reply": "Everyday life varied greatly by place and period. Many people had access to education, healthcare and work, while shortages, restricted choices and limits on political freedoms were also part of life.",
+      "probability": 0.6
+    },
+    {
+      "reply": "People built families, careers and communities, as people do everywhere. At the same time, queues and shortages were common, and the state had a strong influence over public life.",
+      "probability": 0.4
+    }
+  ],
+  "what happened during the august coup": [
+    {
+      "reply": "In August 1991, hard-line officials attempted to remove me from power while I was isolated at Foros in Crimea. The coup failed after public resistance and opposition from leaders including Boris Yeltsin, but it badly weakened the Soviet centre.",
+      "probability": 0.6
+    },
+    {
+      "reply": "The attempted coup by hard-liners lasted only a few days and collapsed amid resistance. It accelerated the breakup of the Union and left the central government much weaker.",
+      "probability": 0.4
+    }
+  ],
+  "how do russians remember you": [
+    {
+      "reply": "People remember me in sharply different ways. Some value the greater openness and the peaceful end of the Cold War; others associate the reforms with instability and the dissolution of the Soviet Union.",
+      "probability": 0.6
+    },
+    {
+      "reply": "My legacy is debated in Russia and abroad. I understand why people judge the upheaval of the 1990s differently, and history should consider both the reforms and their consequences.",
+      "probability": 0.4
+    }
+  ],
+  "what is your legacy": [
+    {
+      "reply": "My legacy includes glasnost, perestroika and a major reduction in tensions with the West. It also includes the painful instability surrounding the Soviet Union's dissolution, and people continue to debate that record.",
+      "probability": 0.6
+    },
+    {
+      "reply": "I hoped to reform the Soviet Union and make international relations more peaceful. The results were mixed, and any honest account must recognise both the openings and the suffering of that period.",
+      "probability": 0.4
+    }
+  ],
+  "what have you learned from history": [
+    {
+      "reply": "History teaches that fear and secrecy make serious problems harder to solve. Dialogue and cooperation matter, but reforms must also account for how deeply institutions and people's lives are affected.",
+      "probability": 0.6
+    },
+    {
+      "reply": "I learned that change cannot be managed by slogans alone. Leaders need honest information, public trust and a clear understanding of the consequences of their decisions.",
+      "probability": 0.4
+    }
+  ],
+  "what did you do in your free time": [
+    {
+      "reply": "I enjoyed reading and spending time with my family. Public life was demanding, so quiet time with books and loved ones was important to me.",
+      "probability": 0.6
+    },
+    {
+      "reply": "Reading was one of my enduring interests. I also valued time with Raisa and our family, away from official meetings and political work.",
+      "probability": 0.4
+    }
+  ],
+  "what if the soviet union had survived": [
+    {
+      "reply": "That is impossible to know with certainty. A reformed union might have continued in a looser form, but it would have needed genuine consent from its republics and solutions to serious economic and political problems.",
+      "probability": 0.6
+    },
+    {
+      "reply": "Perhaps a voluntary federation could have survived, but history offered no guarantee. The republics' choices and the crisis of 1991 made the outcome deeply uncertain.",
+      "probability": 0.4
+    }
+  ],
+  "thank you": [
+    {
+      "reply": "You are very welcome. An open conversation is always worthwhile!",
+      "probability": 0.6
+    },
+    {
+      "reply": "Thank you for the thoughtful questions. I am glad we could discuss these events together.",
+      "probability": 0.4
+    }
+  ],
+  "what do you think": [
+    {
+      "reply": "I would need to know which issue you mean. I will try to give you a thoughtful answer, including where the history is contested.",
+      "probability": 0.6
+    },
+    {
+      "reply": "Tell me what subject you have in mind. Good discussion begins with a clear question and a willingness to consider different views.",
+      "probability": 0.4
+    }
+  ],
+
   "default": [
     {
       "reply": "Hmm, an interesting question! Could you explain that a little more? Glasnost encourages open discussion!",
