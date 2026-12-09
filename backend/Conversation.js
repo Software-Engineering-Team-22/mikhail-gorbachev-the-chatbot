@@ -12,6 +12,8 @@ const conversationSchema = new mongoose.Schema({
         {
             role: String,
             text: String,
+            imageUrl: String,
+            imageAlt: String,
             createdAt: {
                 type: Date,
                 default: Date.now,
@@ -36,6 +38,10 @@ const conversationSchema = new mongoose.Schema({
             default: null
         },
         previousResponse: {
+            type: String,
+            default: null
+        },
+        pendingSuggestion: {
             type: String,
             default: null
         },

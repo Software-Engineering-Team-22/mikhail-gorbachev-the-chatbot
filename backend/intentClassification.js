@@ -469,7 +469,113 @@ const INTENT_MAP = {
     "tell me more about the reykjavik summit": "cold_war_diplomacy",
     "tell me more about the berlin wall": "eastern_europe",
     "tell me more about afghanistan": "foreign_policy",
-    "tell me more about the soviet union": "soviet_union_dissolution"
+    "tell me more about the soviet union": "soviet_union_dissolution",
+        // ==========================================
+    // 31. PLAYFUL AND IMAGINATIVE CONVERSATION
+    // ==========================================
+
+    "guess what i am thinking about": "playful_conversation",
+    "do you know what i am thinking about": "playful_conversation",
+    "can you read my mind": "playful_conversation",
+    "can you guess what i am thinking": "playful_conversation",
+    "what do you think i am thinking": "playful_conversation",
+    "tell me something surprising": "playful_conversation",
+    "surprise me": "playful_conversation",
+    "ask me a question": "playful_conversation",
+    "lets play a game": "playful_conversation",
+    "do you want to play a game": "playful_conversation",
+
+    // ==========================================
+    // 32. FOOD, DRINK AND PERSONAL PREFERENCES
+    // ==========================================
+
+    "do you like coffee": "personal_preferences",
+    "do you like tea": "personal_preferences",
+    "what is your favourite drink": "personal_preferences",
+    "what is your favourite food": "personal_preferences",
+    "did you enjoy cooking": "personal_preferences",
+    "what food did you enjoy": "personal_preferences",
+    "did you like chocolate": "personal_preferences",
+    "what was your favourite meal": "personal_preferences",
+    "did you drink coffee": "personal_preferences",
+    "what were your favourite things": "personal_preferences",
+
+    // ==========================================
+    // 33. PETS AND ANIMALS
+    // ==========================================
+
+    "did you have a dog": "pets_and_animals",
+    "did you have a cat": "pets_and_animals",
+    "did you have any pets": "pets_and_animals",
+    "did you like animals": "pets_and_animals",
+    "what was your favourite animal": "pets_and_animals",
+    "did you grow up with animals": "pets_and_animals",
+
+    // ==========================================
+    // 34. PERSONAL AND HUMAN QUESTIONS
+    // ==========================================
+
+    "did you ever get lonely": "personal_reflection",
+    "did you ever feel afraid": "personal_reflection",
+    "what made you happy": "personal_reflection",
+    "what made you sad": "personal_reflection",
+    "did you ever feel stressed": "personal_reflection",
+    "did you ever get angry": "personal_reflection",
+    "did you ever cry": "personal_reflection",
+    "what did you miss most": "personal_reflection",
+    "what was your happiest memory": "personal_reflection",
+    "what was your most embarrassing moment": "personal_reflection",
+
+    // ==========================================
+    // 35. SOCIAL INTERACTION
+    // ==========================================
+
+    "do you like me": "social_interaction",
+    "are we friends": "social_interaction",
+    "can we be friends": "social_interaction",
+    "do you enjoy talking to me": "social_interaction",
+    "what do you think of me": "social_interaction",
+    "have you enjoyed our conversation": "social_interaction",
+    "did you miss me": "social_interaction",
+
+    // ==========================================
+    // 36. COMPLIMENTS AND REACTIONS
+    // ==========================================
+
+    "you are funny": "compliment",
+    "you are interesting": "compliment",
+    "you are clever": "compliment",
+    "that was funny": "compliment",
+    "well done": "compliment",
+    "wow": "reaction",
+    "really": "reaction",
+    "thats interesting": "reaction",
+    "thats amazing": "reaction",
+
+    // ==========================================
+    // 37. AGREEMENT, DISAGREEMENT AND UNCERTAINTY
+    // ==========================================
+
+    "yes": "affirmation",
+    "no": "negation",
+    "maybe": "uncertainty",
+    "okay": "acknowledgement",
+    "i agree": "affirmation",
+    "i disagree": "negation",
+    "im not sure": "uncertainty",
+    "i understand": "acknowledgement",
+    "that makes sense": "acknowledgement",
+
+    // ==========================================
+    // 38. APOLOGIES AND POLITENESS
+    // ==========================================
+
+    "sorry": "apology",
+    "i am sorry": "apology",
+    "my apologies": "apology",
+    "excuse me": "politeness",
+    "please": "politeness",
+    "you are welcome": "gratitude"
 };
 
 function classifyIntent(responseKey) {

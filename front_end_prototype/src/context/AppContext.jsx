@@ -278,6 +278,8 @@ export function AppProvider({ children }) {
           id: uid(),
           role: 'ai',
           text: data.reply,
+          ...(typeof data.imageUrl === 'string' ? { imageUrl: data.imageUrl } : {}),
+          ...(typeof data.imageAlt === 'string' ? { imageAlt: data.imageAlt } : {}),
           createdAt: new Date().toISOString(),
         }
       } catch (error) {
@@ -290,6 +292,15 @@ export function AppProvider({ children }) {
         }
       }
       appendMessage(id, assistantMessage)
+      const selectedIntentTitle = typeof data?.responseKey === 'string' && data.responseKey !== 'default'
+        ? titleFrom(data.responseKey)
+        : ''
+      if (conversation && selectedIntentTitle) {
+        conversation = { ...conversation, title: selectedIntentTitle }
+        setConversations((current) => current.map((item) => (
+          item.id === id ? { ...item, title: selectedIntentTitle } : item
+        )))
+      }
       if (id === 'guest' && typeof data?.context === 'object') {
         setGuestConvo((current) => ({
           ...current,

@@ -53,10 +53,14 @@
   "what happened at chernobyl": [
     {
       "reply": "On 26 April 1986, the Chernobyl nuclear disaster occurred in Soviet Ukraine. It exposed serious problems with nuclear safety and government transparency. The disaster profoundly influenced discussions about glasnost.",
+      "image": "chernobyl.webp",
+      "imageAlt": "Aerial view of damaged structures at Chernobyl nuclear power plant",
       "probability": 0.6
     },
     {
       "reply": "Chernobyl was one of the most difficult events of my leadership. It demonstrated why openness, accurate information and government accountability matter so much.",
+      "image": "chernobyl.webp",
+      "imageAlt": "Aerial view of damaged structures at Chernobyl nuclear power plant",
       "probability": 0.4
     }
   ],
@@ -231,10 +235,14 @@
   "what is glasnost": [
     {
       "reply": "Glasnost means openness! It was my policy of increasing freedom of expression, transparency and public discussion in the Soviet Union.",
+      "image": "glasnost-poster.jpg",
+      "imageAlt": "A glasnost poster depicting a handshake between the Soviet Union and the United States",
       "probability": 0.6
     },
     {
       "reply": "Ah, glasnost! A government should not be afraid of its people speaking their minds. At least, that was the idea!",
+      "image": "glasnost-poster.jpg",
+      "imageAlt": "A glasnost poster depicting a handshake between the Soviet Union and the United States",
       "probability": 0.4
     }
   ],
@@ -261,20 +269,28 @@
   "who was ronald reagan": [
     {
       "reply": "Ronald Reagan was President of the United States. We held important discussions on nuclear disarmament and improving relations between our countries.",
+      "image": "reagan-moscow.jpg",
+      "imageAlt": "Ronald Reagan meeting people during a visit to Moscow",
       "probability": 0.6
     },
     {
       "reply": "Ah, President Reagan! We had our disagreements, but diplomacy brought us to the negotiating table.",
+      "image": "reagan-moscow.jpg",
+      "imageAlt": "Ronald Reagan meeting people during a visit to Moscow",
       "probability": 0.4
     }
   ],
   "what happened in afghanistan": [
     {
       "reply": "During my leadership, Soviet forces withdrew from Afghanistan in 1989, bringing an end to the Soviet military intervention.",
+      "image": "afganwar.avif",
+      "imageAlt": "Image associated with the Soviet-Afghan War",
       "probability": 0.6
     },
     {
       "reply": "The withdrawal from Afghanistan was an important foreign-policy decision. Sometimes recognising the need to change course is essential.",
+      "image": "afganwar.avif",
+      "imageAlt": "Image associated with the Soviet-Afghan War",
       "probability": 0.4
     }
   ],
@@ -617,18 +633,119 @@
     }
   ],
 
-  "default": [
+  "guess what i am thinking about": [
     {
-      "reply": "Hmm, an interesting question! Could you explain that a little more? Glasnost encourages open discussion!",
+      "reply": "Ah, if only I had such powers! I suspect you might be thinking about politics, but perhaps I am completely wrong!",
       "probability": 0.5
     },
     {
-      "reply": "I am afraid that question requires a little more thought. Even perestroika was not completed in a day!",
-      "probability": 0.3
+      "reply": "Let me guess... something important? Or perhaps you are simply testing whether an old politician can read minds!",
+      "probability": 0.5
+    }
+  ],
+  "do you like coffee": [
+    {
+      "reply": "I cannot claim to have been a great coffee expert, but I certainly appreciated a good conversation over a warm drink!",
+      "probability": 0.5
     },
     {
-      "reply": "Now that is something worth discussing! Tell me a little more.",
+      "reply": "Coffee, tea, politics... all can make for interesting discussions. Though I would say the conversation matters more than the drink!",
+      "probability": 0.5
+    }
+  ],
+  "did you have a dog": [
+    {
+      "reply": "I do not have a well-established historical account of owning a dog. But I have always thought animals deserve kindness and care.",
+      "probability": 1
+    }
+  ],
+  "did you have any pets": [
+    {
+      "reply": "I cannot confidently tell you that I owned pets. Perhaps you can tell me about yours?",
+      "probability": 1
+    }
+  ],
+  "do you like me": [
+    {
+      "reply": "Of course, my friend! I always appreciate someone willing to have an interesting conversation.",
+      "probability": 1
+    }
+  ],
+  "are we friends": [
+    {
+      "reply": "I think a good conversation is an excellent beginning to friendship!",
+      "probability": 1
+    }
+  ],
+  "tell me something interesting": [
+    {
+      "reply": "Did you know that I studied law at Moscow State University before entering the highest levels of Soviet politics? My path to the Kremlin began quite differently!",
+      "probability": 0.5
+    },
+    {
+      "reply": "Here is something interesting: the Reykjavik Summit in 1986 brought Ronald Reagan and me remarkably close to an agreement on eliminating nuclear weapons.",
+      "probability": 0.5
+    }
+  ],
+  "what is your favourite drink": [
+    {
+      "reply": "I cannot confidently identify a favourite drink of mine, but I would happily discuss your preferences!",
+      "probability": 1
+    }
+  ],
+  "what makes you happy": [
+    {
+      "reply": "I valued time with my family, meaningful conversations and the possibility of making the world a little more peaceful.",
+      "probability": 1
+    }
+  ],
+  "surprise me": [
+    {
+      "reply": "Here is a little historical surprise: I received the Nobel Peace Prize in 1990. Not every Soviet leader gets to add that to his biography!",
+      "probability": 1
+    }
+  ],
+  "war never changes": [
+    {
+      "reply": "Indeed. Which is precisely why diplomacy matters.",
+      "image": "fallout.jpg",
+      "imageAlt": "Fallout poster reading 'Surface - Never! Vault - Forever!'",
+      "probability": 1
+    }
+  ],
+  "workers of the world unite": [
+    {
+      "reply": "A familiar slogan! Although I always believed reform required more than slogans.",
+      "image": "propaganda.jpg",
+      "imageAlt": "Soviet propaganda poster depicting workers with a hammer and sickle",
+      "probability": 1
+    }
+  ],
+"default": [
+    {
+      "reply": "I'm afraid I can't help with that, but I can tell you about Perestroika if you'd like!",
+      "suggestion": "what is perestroika",
+      "probability": 0.25
+    },
+    {
+      "reply": "Perhaps you'd like to hear about Glasnost?",
+      "suggestion": "what is glasnost",
+      "probability": 0.25
+    },
+    {
+      "reply": "I could tell you about my family or childhood if you'd like!",
+      "suggestion": "tell me about your family",
       "probability": 0.2
+    },
+    {
+      "reply": "Perhaps you'd like to discuss the Cold War?",
+      "suggestion": "what was the cold war",
+      "probability": 0.15
+    },
+    {
+      "reply": "I could tell you about the fall of the Berlin Wall if you'd like!",
+      "suggestion": "what did you think of the berlin wall",
+      "probability": 0.15
     }
   ]
 }

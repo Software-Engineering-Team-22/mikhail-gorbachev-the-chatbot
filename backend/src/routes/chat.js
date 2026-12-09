@@ -7,48 +7,142 @@ const {
     updateContext
 } = require("../../contextManagement");
 const { findBestMatch } = require("../../messageRecognition");
+const { classifyIntent } = require("../../intentClassification");
 const createAuthenticateUser = require("./authenticateUser");
+
+const getImageDetails = (response) => {
+    if (typeof response.image !== "string" || !/^[A-Za-z0-9_-]+\.(?:png|jpe?g|gif|webp|avif)$/i.test(response.image)) {
+        return {};
+    }
+
+    return {
+        imageUrl: `/pictures/${response.image}`,
+        imageAlt: typeof response.imageAlt === "string" ? response.imageAlt : "Historical image"
+    };
+};
 
 function createChatRouter(jwtSecret) {
     const router = express.Router();
     const authenticateUser = createAuthenticateUser(jwtSecret);
+    const createClarificationReply = (match) => {
+        const topic = match.suggestedResponseKey
+            .replace(/^(what|why|how|when|where|who) /, "")
+            .replace(/\b\w/g, char => char.toUpperCase());
 
-    // Select and return a reply without touching MongoDB.
-    const replyToMessage = (message, context = null) => {
-        const currentContext = getContext(context);
-        const match = findBestMatch(message, currentContext);
-        const responseKey = responses[match.responseKey]
-            ? match.responseKey
-            : "default";
-        const possibleResponses = responses[responseKey];
+        return `I'm not sure I understood. Are you asking about ${topic}?`;
+    };
+    const selectResponse = (responseKey) => {
+        const possibleResponses = responses[responseKey] || responses.default;
 
         const random = Math.random();
         let cumulativeProbability = 0;
-        let selectedResponse = possibleResponses[possibleResponses.length - 1];
 
         for (const response of possibleResponses) {
             cumulativeProbability += response.probability;
 
             if (random < cumulativeProbability) {
-                selectedResponse = response;
-                break;
+                return response;
             }
         }
 
+        return possibleResponses[possibleResponses.length - 1];
+    };
+    // Select and return a reply without touching MongoDB.
+    const replyToMessage = (message, context = null) => {
+        const currentContext = {
+            ...getContext(context)
+        };
+        const normalisedMessage = message.toLowerCase().trim();
+            
+        if (currentContext.pendingSuggestion) {
+            if (/^(yes|yeah|yep|sure|correct|absolutely|okay|ok|alright|all right)$/i.test(normalisedMessage)) {
+                const responseKey = currentContext.pendingSuggestion;
+                const selectedResponse = selectResponse(responseKey);
+                const classifiedIntent = classifyIntent(responseKey);
+                const imageDetails = getImageDetails(selectedResponse);
+            
+                return {
+                    reply: selectedResponse.reply,
+                    ...imageDetails,
+                    responseKey,
+                    classifiedIntent,
+                    confidence: 1,
+                    isFollowUp: false,
+                    followUpType: "clarification",
+                    context: updateContext(
+                        currentContext,
+                        message,
+                        responseKey,
+                        classifiedIntent,
+                        selectedResponse.reply
+                    )
+                };
+            }
+        
+            if (/^(no|nope|not really|incorrect)$/i.test(normalisedMessage)) {
+                return {
+                    reply: "No problem. Could you rephrase your question?",
+                    responseKey: "default",
+                    classifiedIntent: "unknown",
+                    confidence: 1,
+                    isFollowUp: false,
+                    followUpType: "clarification",
+                    context: {
+                        ...currentContext,
+                        pendingSuggestion: null
+                    }
+                };
+            }
+        }
+        
+        if (currentContext.pendingSuggestion) {
+            currentContext.pendingSuggestion = null;
+        }
+
+        const match = findBestMatch(message, currentContext);
+                if (match.needsClarification && match.suggestedResponseKey) {
+                    return {
+                        reply: createClarificationReply(match),
+                        suggestedResponseKey: match.suggestedResponseKey,
+                        responseKey: "default",
+                        classifiedIntent: match.classifiedIntent,
+                        confidence: match.confidence,
+                        isFollowUp: match.isFollowUp,
+                        followUpType: match.followUpType,
+                        context: {
+                            ...currentContext,
+                            pendingSuggestion: match.suggestedResponseKey
+                        }
+                    };
+                }
+        const responseKey = responses[match.responseKey]
+            ? match.responseKey
+            : "default";
+        const selectedResponse = selectResponse(responseKey);
+        const imageDetails = getImageDetails(selectedResponse);
+        const suggestedResponseKey = selectedResponse.suggestion;
+
         return {
             reply: selectedResponse.reply,
+            ...imageDetails,
+            ...(suggestedResponseKey ? { suggestedResponseKey } : {}),
             responseKey,
             classifiedIntent: match.classifiedIntent,
             confidence: match.confidence,
             isFollowUp: match.isFollowUp,
             followUpType: match.followUpType,
-            context: updateContext(
-                currentContext,
-                message,
-                responseKey,
-                match.classifiedIntent,
-                selectedResponse.reply
-            )
+            context: responseKey === "default"
+                    ? {
+                        ...currentContext,
+                        pendingSuggestion: selectedResponse.suggestion || null
+                    }
+                    : updateContext(
+                        currentContext,
+                        message,
+                        responseKey,
+                        match.classifiedIntent,
+                        selectedResponse.reply
+                    )
         };
     };
 

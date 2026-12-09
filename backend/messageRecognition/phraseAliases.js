@@ -275,5 +275,46 @@ module.exports = {
     "what was your family life like": [
         "how did your family handle your political career",
         "was it difficult balancing family and politics"
+    ],
+    "guess what i am thinking about": [
+    "can you guess what im thinking",
+    "do you know what im thinking",
+    "can you read my mind"
+    ],
+    "do you like coffee": [
+        "do you drink coffee",
+        "are you a coffee drinker"
+    ],
+    "did you have a dog": [
+        "did you own a dog",
+        "did you ever have a dog"
+    ],
+    "did you have any pets": [
+        "did you own any pets",
+        "did you keep animals"
+    ],
+    "do you like me": [
+        "do you think im nice",
+        "do you enjoy talking to me"
+    ],
+    "are we friends": [
+        "can we be friends",
+        "are you my friend"
+    ],
+    "tell me something interesting": [
+        "share an interesting fact",
+        "tell me a fun fact"
+    ],
+    "what is your favourite drink": [
+        "what drink do you like",
+        "what is your favorite drink"
+    ],
+    "what makes you happy": [
+        "what brings you happiness",
+        "what are you happiest about"
+    ],
+    "surprise me": [
+        "say something unexpected",
+        "give me a surprise"
     ]
 };

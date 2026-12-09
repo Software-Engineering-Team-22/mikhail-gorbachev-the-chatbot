@@ -44,6 +44,11 @@ module.exports = {
         opinion: "what do you think",
         assistance: "help",
         farewell: "bye",
-        insult: "insult"
+        insult: "insult",
+        playful_conversation: "guess what i am thinking about",
+        personal_preferences: "do you like coffee",
+        pets_and_animals: "did you have a dog",
+        social_interaction: "do you like me",
+        personal_reflection: "what makes you happy"
     }
 };

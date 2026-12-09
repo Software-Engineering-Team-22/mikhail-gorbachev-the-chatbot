@@ -1,5 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
 const {
     correctTypos,
     findBestMatch,
@@ -118,6 +120,47 @@ test("supports additional answer categories", () => {
     assert.equal(findBestMatch("were you a good leader").responseKey, "what was your leadership style");
     assert.equal(findBestMatch("what happened during the august coup").responseKey, "what happened during the august coup");
     assert.equal(findBestMatch("thank you").responseKey, "thank you");
+});
+
+test("responses with pictures reference files stored by the backend", () => {
+    const pictureResponses = Object.entries(responses)
+        .flatMap(([responseKey, variants]) =>
+            variants
+                .filter((response) => response.image)
+                .map((response) => ({ responseKey, response })));
+
+    assert.ok(pictureResponses.length > 0);
+    for (const { responseKey, response } of pictureResponses) {
+        assert.ok(
+            fs.existsSync(path.join(__dirname, "../pictures", response.image)),
+            `Missing image for "${responseKey}": ${response.image}`
+        );
+        assert.ok(response.imageAlt, `Missing image description for "${responseKey}"`);
+    }
+});
+
+test("matches the two picture easter eggs to their responses", () => {
+    const easterEggs = [
+        {
+            phrase: "war never changes",
+            reply: "Indeed. Which is precisely why diplomacy matters.",
+            image: "fallout.jpg"
+        },
+        {
+            phrase: "workers of the world unite",
+            reply: "A familiar slogan! Although I always believed reform required more than slogans.",
+            image: "propaganda.jpg"
+        }
+    ];
+
+    for (const easterEgg of easterEggs) {
+        const responseKey = findBestMatch(easterEgg.phrase).responseKey;
+        const response = responses[responseKey][0];
+
+        assert.equal(responseKey, easterEgg.phrase);
+        assert.equal(response.reply, easterEgg.reply);
+        assert.equal(response.image, easterEgg.image);
+    }
 });
 
 test("falls back for a message with no meaningful phrase match", () => {

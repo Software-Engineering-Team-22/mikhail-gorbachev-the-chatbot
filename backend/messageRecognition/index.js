@@ -104,11 +104,33 @@ function findBestMatch(userMessage, context = null) {
     const selectedMatches = useCorrected ? correctedMatches : originalMatches;
     const bestMatch = selectedMatches[0];
     const secondBest = selectedMatches[1];
+    const createSuggestionFallback = () => {
+    if (!secondBest || secondBest.score < MIN_TFIDF_SCORE) {
+        return null;
+    }
 
+    return withFollowUpMetadata({
+        intent: "default",
+        responseKey: "default",
+        classifiedIntent: "unknown",
+        confidence: bestMatch?.score || 0,
+        matchedPhrase: null,
+        suggestedResponseKey: secondBest.intent,
+        suggestedIntent: classifyIntent(secondBest.intent),
+        needsClarification: true,
+        correctedMessage: useCorrected
+            ? typoResult.correctedMessage
+            : input,
+        corrections: useCorrected ? typoResult.corrections : []
+    });
+};
     if (!bestMatch || bestMatch.score < MIN_TFIDF_SCORE) {
+        
         const contextMatch = useContextFallback();
         if (contextMatch) return contextMatch;
 
+        const suggestion = createSuggestionFallback();
+        if (suggestion) return suggestion;
         return withFollowUpMetadata({
             intent: "default",
             responseKey: "default",
@@ -121,7 +143,7 @@ function findBestMatch(userMessage, context = null) {
             corrections: useCorrected ? typoResult.corrections : []
         });
     }
-
+    
     if (
         secondBest &&
         bestMatch.score - secondBest.score < MIN_MATCH_MARGIN
@@ -129,6 +151,8 @@ function findBestMatch(userMessage, context = null) {
         const contextMatch = useContextFallback();
         if (contextMatch) return contextMatch;
 
+        const suggestion = createSuggestionFallback();
+        if (suggestion) return suggestion;
         return withFollowUpMetadata({
             intent: "default",
             responseKey: "default",

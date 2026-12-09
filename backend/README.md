@@ -67,6 +67,7 @@ Keep real secrets out of source control and use environment-specific values in d
 - Resolves short and pronoun-based follow-up questions from previous context.
 - Selects from probabilistic response variants.
 - Returns matching metadata, including intent, confidence, and follow-up details.
+- Serves images from `pictures/` and displays them when a selected response references one.
 
 ## API Routes
 
@@ -96,6 +97,7 @@ Chat requests use a JSON body such as:
 ```
 
 Successful chat responses include `reply`, `responseKey`, `classifiedIntent`, `confidence`, `isFollowUp`, and `followUpType`.
+Some responses also include `imageUrl` and `imageAlt`; these images are static backend assets and cannot be uploaded through the chat.
 
 ## File Guide
 
@@ -109,6 +111,7 @@ Successful chat responses include `reply`, `responseKey`, `classifiedIntent`, `c
 - `src/routes/authenticateUser.js` - Express middleware that validates the `token` cookie and adds `req.user`.
 - `src/routes/conversations.js` - Implements CRUD routes for conversations and ensures data is scoped to the signed-in user.
 - `src/routes/chat.js` - Validates chat requests, loads the owned conversation, finds a response, updates conversation context, and returns the reply with match metadata.
+- `pictures/` - Stores static image files served from `/pictures/`.
 
 ### Database Models
 
@@ -130,7 +133,7 @@ Successful chat responses include `reply`, `responseKey`, `classifiedIntent`, `c
 
 ### Response and Test Data
 
-- `responses.json` - Curated Gorbachev chatbot replies. Each response key contains one or more replies with probabilities. Unknown matches use `default`.
+- `responses.json` - Curated Gorbachev chatbot replies. Each response key contains one or more replies with probabilities and may reference an image in `pictures/`. Unknown matches use `default`.
 - `test/messageRecognition.test.js` - Node test runner coverage for normalization, exact aliases, typo correction, follow-up context, intent routing, additional categories, and fallback behavior.
 
 ### Project Files

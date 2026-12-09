@@ -3,6 +3,7 @@ const cors = require("cors");
 const mongoose = require("mongoose");
 const cookieParser = require("cookie-parser");
 const dotenv = require("dotenv");
+const path = require("path");
 const createAuthRouter = require("./routes/auth");
 const createChatRouter = require("./routes/chat");
 const createConversationsRouter = require("./routes/conversations");
@@ -29,6 +30,11 @@ app.use(cors({
 }));
 app.use(express.json({ limit: "2mb" }));
 app.use(cookieParser());
+app.use("/pictures", express.static(path.join(__dirname, "..", "pictures"), {
+    dotfiles: "deny",
+    index: false,
+    setHeaders: (res) => res.setHeader("X-Content-Type-Options", "nosniff")
+}));
 
 app.use("/api", createAuthRouter(jwtSecret));
 app.use("/api", createConversationsRouter(jwtSecret));

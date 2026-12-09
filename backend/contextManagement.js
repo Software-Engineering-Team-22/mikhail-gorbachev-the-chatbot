@@ -105,16 +105,17 @@ const FOLLOW_UP_RESPONSE_KEYS = {
  * @returns {object}
  */
 function getContext(context) {
-    return context || {
+    return {
         currentTopic: null,
         currentIntent: null,
         previousQuestion: null,
         previousResponseKey: null,
         previousResponse: null,
-        lastUpdated: null
+        pendingSuggestion: null,
+        lastUpdated: null,
+        ...(context && typeof context === "object" ? context : {})
     };
 }
-
 /**
  * Identify whether a message refers to the previous exchange rather than a new topic.
  * @param {string} userMessage
@@ -253,6 +254,7 @@ function updateContext(
     }
 
     return {
+        ...previousContext,
         currentTopic: TOPIC_BY_RESPONSE_KEY[responseKey] ||
             TOPIC_BY_INTENT[classifiedIntent] ||
             responseKey,
@@ -260,6 +262,7 @@ function updateContext(
         previousQuestion: userMessage,
         previousResponseKey: responseKey,
         previousResponse: responseText,
+        pendingSuggestion: null,
         lastUpdated: new Date()
     };
 }
