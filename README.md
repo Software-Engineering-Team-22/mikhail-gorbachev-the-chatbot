@@ -89,10 +89,6 @@ The frontend communicates with the backend through Vite's `/api` proxy.
 - **Data Storage:** MongoDB Atlas and browser localStorage
 - **Communication:** API requests through the Vite `/api` proxy
 
-## Backend Documentation
-
-See [backend/README.md](backend/README.md) for backend setup, environment variables, API routes, capabilities, and a guide to every source file.
-
 ## Data Storage
 
 MongoDB Atlas is used to store user credentials and account information. Passwords are hashed using bcrypt before being stored, rather than saving them as plain text.

@@ -39,7 +39,7 @@ Use `npm test` to run the Node test runner suite.
 Create or update `backend/.env` with:
 
 ```dotenv
-MONGODB_URI=mongodb://127.0.0.1:27017/gorbachev
+MONGODB_URI=replace-with-URI
 JWT_SECRET=replace-with-a-long-random-secret
 FRONTEND_URL=http://localhost:5173
 PORT=5000

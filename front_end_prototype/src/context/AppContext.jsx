@@ -183,6 +183,7 @@ export function AppProvider({ children }) {
   const appendMessage = useCallback((id, message) => {
     if (id === 'guest') {
       setGuestConvo((current) => ({
+        ...current,
         id: 'guest',
         title: 'Guest conversation',
         messages: [...(current?.messages ?? []), message],
@@ -250,6 +251,7 @@ export function AppProvider({ children }) {
       }
 
       let assistantMessage
+      let data
       try {
         
         const response = await fetch(`${API_BASE_URL}/api/chat`, {
@@ -260,11 +262,14 @@ export function AppProvider({ children }) {
         },
         body: JSON.stringify({
           message: text,
-          conversationId: id
+          conversationId: id,
+          ...(id === 'guest'
+            ? { context: guestConvo?.context ?? null }
+            : {})
     }),
 })
 
-        const data = await readResponse(response, 'Could not get a chat response.')
+        data = await readResponse(response, 'Could not get a chat response.')
         if (typeof data.reply !== 'string') {
           throw new Error('The chat response did not include a reply.')
         }
@@ -285,6 +290,13 @@ export function AppProvider({ children }) {
         }
       }
       appendMessage(id, assistantMessage)
+      if (id === 'guest' && typeof data?.context === 'object') {
+        setGuestConvo((current) => ({
+          ...current,
+          id: 'guest',
+          context: data.context,
+        }))
+      }
 
       if (conversation) {
         try {
@@ -301,7 +313,7 @@ export function AppProvider({ children }) {
     })()
 
     return id
-  }, [appendMessage, conversations, persistConversation, user])
+  }, [appendMessage, conversations, guestConvo, persistConversation, user])
 
   const value = useMemo(() => ({
     user,

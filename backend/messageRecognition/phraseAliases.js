@@ -257,6 +257,16 @@ module.exports = {
         "i appreciate that",
         "that's helpful"
     ],
+    "what can I ask you": [
+        "what can we talk about",
+        "what topics can you discuss",
+        "what do you know about",
+        "tell me what you can talk about",
+        "what should I ask you",
+        "what are your topics",
+        "give me some topics",
+        "what can you tell me about"
+    ],
     "what do you think": [
         "what is your opinion",
         "what is your view",

@@ -141,7 +141,8 @@ function detectFollowUp(userMessage, context) {
     );
     const containsReference =
         /^(what|why|how|when|where|who)\s+(about|happened to|did it|was it|were they)\b/.test(message) ||
-        /^(it|that|this|they|he|she|those|these)\b/.test(message);
+        /^(it|that|this|they|he|she|those|these)\b/.test(message) ||
+        /^(is|was|are|were)\s+(it|that|this|they|he|she|those|these)\b/.test(message);
     return {
         isFollowUp: isShortFollowUp || containsReference,
         type: isShortFollowUp
