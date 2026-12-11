@@ -1,7 +1,10 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { titleFrom, uid } from '../utils'
 
-export const API_BASE_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/+$/, '')
+export const API_BASE_URL = (import.meta.env.DEV
+  ? ''
+  : import.meta.env.VITE_API_URL || window.location.origin
+).replace(/\/+$/, '')
 
 const AppContext = createContext(null)
 const STORAGE_KEY = 'converse-prototype-v1'
@@ -183,6 +186,7 @@ export function AppProvider({ children }) {
   const appendMessage = useCallback((id, message) => {
     if (id === 'guest') {
       setGuestConvo((current) => ({
+        ...current,
         id: 'guest',
         title: 'Guest conversation',
         messages: [...(current?.messages ?? []), message],
@@ -250,13 +254,25 @@ export function AppProvider({ children }) {
       }
 
       let assistantMessage
+      let data
       try {
+        
         const response = await fetch(`${API_BASE_URL}/api/chat`, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: text }),
-        })
-        const data = await readResponse(response, 'Could not get a chat response.')
+          credentials: 'include',
+          headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          message: text,
+          conversationId: id,
+          ...(id === 'guest'
+            ? { context: guestConvo?.context ?? null }
+            : {})
+    }),
+})
+
+        data = await readResponse(response, 'Could not get a chat response.')
         if (typeof data.reply !== 'string') {
           throw new Error('The chat response did not include a reply.')
         }
@@ -265,6 +281,8 @@ export function AppProvider({ children }) {
           id: uid(),
           role: 'ai',
           text: data.reply,
+          ...(typeof data.imageUrl === 'string' ? { imageUrl: data.imageUrl } : {}),
+          ...(typeof data.imageAlt === 'string' ? { imageAlt: data.imageAlt } : {}),
           createdAt: new Date().toISOString(),
         }
       } catch (error) {
@@ -277,6 +295,22 @@ export function AppProvider({ children }) {
         }
       }
       appendMessage(id, assistantMessage)
+      const selectedIntentTitle = typeof data?.responseKey === 'string' && data.responseKey !== 'default'
+        ? titleFrom(data.responseKey)
+        : ''
+      if (conversation && selectedIntentTitle) {
+        conversation = { ...conversation, title: selectedIntentTitle }
+        setConversations((current) => current.map((item) => (
+          item.id === id ? { ...item, title: selectedIntentTitle } : item
+        )))
+      }
+      if (id === 'guest' && typeof data?.context === 'object') {
+        setGuestConvo((current) => ({
+          ...current,
+          id: 'guest',
+          context: data.context,
+        }))
+      }
 
       if (conversation) {
         try {
@@ -293,7 +327,7 @@ export function AppProvider({ children }) {
     })()
 
     return id
-  }, [appendMessage, conversations, persistConversation, user])
+  }, [appendMessage, conversations, guestConvo, persistConversation, user])
 
   const value = useMemo(() => ({
     user,

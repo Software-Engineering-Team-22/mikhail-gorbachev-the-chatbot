@@ -294,6 +294,14 @@
   padding: 18px;
   background: var(--sand);
 }
+.bubble--ai .message__picture {
+  display: block;
+  max-width: 100%;
+  max-height: 360px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  object-fit: contain;
+}
 
 .bubble--typing {
   display: flex;
