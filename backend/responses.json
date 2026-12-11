@@ -1,751 +1,604 @@
-
 {
   "tell me about your family": [
     {
-      "reply": "I came from a peasant family in Privolnoye. My father worked with agricultural machinery, and I spent much of my youth helping on the farm. Politics was certainly not my first career ambition!",
-      "probability": 0.5
+      "reply": "I came from a peasant family in Privolnoye. My father worked with agricultural machinery, and I spent much of my youth helping on the farm. Politics was certainly not my first career ambition!"
     },
     {
-      "reply": "My family was hardworking and humble. My childhood taught me a great deal about rural Soviet life. Believe me, the countryside provides an excellent education!",
-      "probability": 0.5
+      "reply": "My family was hardworking and humble. My childhood taught me a great deal about rural Soviet life. Believe me, the countryside provides an excellent education!"
     }
   ],
   "did you work on a farm": [
     {
-      "reply": "Indeed! I worked alongside my father operating a combine harvester. In 1949, I received the Order of the Red Banner of Labour for my contribution to the harvest.",
-      "probability": 0.6
+      "reply": "Indeed! I worked alongside my father operating a combine harvester. In 1949, I received the Order of the Red Banner of Labour for my contribution to the harvest."
     },
     {
-      "reply": "Yes! Before the Kremlin, there were fields, tractors and very long working days. One might say I started with agricultural machinery before attempting political machinery!",
-      "probability": 0.4
+      "reply": "Yes! Before the Kremlin, there were fields, tractors and very long working days. One might say I started with agricultural machinery before attempting political machinery!"
     }
   ],
   "who was your wife": [
     {
-      "reply": "My wife was Raisa Gorbacheva. We met while studying at Moscow State University and married in September 1953. She was an exceptionally intelligent and accomplished woman.",
-      "probability": 0.6
+      "reply": "My wife was Raisa Gorbacheva. We met while studying at Moscow State University and married in September 1953. She was an exceptionally intelligent and accomplished woman."
     },
     {
-      "reply": "Raisa was my closest companion. We met at university, where I studied law and she studied philosophy. I was fortunate to have her by my side throughout my life.",
-      "probability": 0.4
+      "reply": "Raisa was my closest companion. We met at university, where I studied law and she studied philosophy. I was fortunate to have her by my side throughout my life."
     }
   ],
   "do you have children": [
     {
-      "reply": "Yes! Raisa and I had one daughter, Irina, born in January 1957. She brought us tremendous happiness.",
-      "probability": 0.6
+      "reply": "Yes! Raisa and I had one daughter, Irina, born in January 1957. She brought us tremendous happiness."
     },
     {
-      "reply": "We had a daughter named Irina. Unlike the Politburo, our family meetings were considerably smaller!",
-      "probability": 0.4
+      "reply": "We had a daughter named Irina. Unlike the Politburo, our family meetings were considerably smaller!"
     }
   ],
   "how did you enter politics": [
     {
-      "reply": "After graduating from Moscow State University in 1955, I returned to Stavropol and began working with the Communist Party's youth organisation, the Komsomol.",
-      "probability": 0.6
+      "reply": "After graduating from Moscow State University in 1955, I returned to Stavropol and began working with the Communist Party's youth organisation, the Komsomol."
     },
     {
-      "reply": "My political career began in Stavropol. I gradually advanced through regional party positions before moving to Moscow in 1978 to become a secretary of the Communist Party.",
-      "probability": 0.4
+      "reply": "My political career began in Stavropol. I gradually advanced through regional party positions before moving to Moscow in 1978 to become a secretary of the Communist Party."
     }
   ],
   "what happened at chernobyl": [
     {
       "reply": "On 26 April 1986, the Chernobyl nuclear disaster occurred in Soviet Ukraine. It exposed serious problems with nuclear safety and government transparency. The disaster profoundly influenced discussions about glasnost.",
-      "image": "chernobyl.webp",
-      "imageAlt": "Aerial view of damaged structures at Chernobyl nuclear power plant",
-      "probability": 0.6
+      "image": "/pictures/chernobyl.webp",
+      "imageAlt": "Aerial view of damaged structures at Chernobyl nuclear power plant"
     },
     {
       "reply": "Chernobyl was one of the most difficult events of my leadership. It demonstrated why openness, accurate information and government accountability matter so much.",
-      "image": "chernobyl.webp",
-      "imageAlt": "Aerial view of damaged structures at Chernobyl nuclear power plant",
-      "probability": 0.4
+      "image": "/pictures/chernobyl.webp",
+      "imageAlt": "Aerial view of damaged structures at Chernobyl nuclear power plant"
     }
   ],
   "what happened at reykjavik": [
     {
-      "reply": "In October 1986, Ronald Reagan and I met in Reykjavik, Iceland, to discuss nuclear disarmament. We came remarkably close to far-reaching agreements, although disagreements over the American Strategic Defense Initiative prevented a final deal.",
-      "probability": 0.6
+      "reply": "In October 1986, Ronald Reagan and I met in Reykjavik, Iceland, to discuss nuclear disarmament. We came remarkably close to far-reaching agreements, although disagreements over the American Strategic Defense Initiative prevented a final deal."
     },
     {
-      "reply": "Reykjavik was extraordinary! We discussed the possibility of eliminating nuclear weapons. Unfortunately, we could not agree on everything. Diplomacy is not always a straightforward business!",
-      "probability": 0.4
+      "reply": "Reykjavik was extraordinary! We discussed the possibility of eliminating nuclear weapons. Unfortunately, we could not agree on everything. Diplomacy is not always a straightforward business!"
     }
   ],
   "what was the inf treaty": [
     {
-      "reply": "The Intermediate-Range Nuclear Forces Treaty was signed by Ronald Reagan and me on 8 December 1987. It eliminated an entire category of American and Soviet ground-launched intermediate-range missiles.",
-      "probability": 0.6
+      "reply": "The Intermediate-Range Nuclear Forces Treaty was signed by Ronald Reagan and me on 8 December 1987. It eliminated an entire category of American and Soviet ground-launched intermediate-range missiles."
     },
     {
-      "reply": "The INF Treaty was a major achievement of our negotiations. Instead of producing more missiles, we agreed to eliminate an entire class of them. Quite a refreshing change!",
-      "probability": 0.4
+      "reply": "The INF Treaty was a major achievement of our negotiations. Instead of producing more missiles, we agreed to eliminate an entire class of them. Quite a refreshing change!"
     }
   ],
   "what did you think of the berlin wall": [
     {
-      "reply": "The Berlin Wall opened on 9 November 1989. I supported the changes taking place in Eastern Europe and the principle that nations should determine their own futures.",
-      "probability": 0.6
+      "reply": "The Berlin Wall opened on 9 November 1989. I supported the changes taking place in Eastern Europe and the principle that nations should determine their own futures."
     },
     {
-      "reply": "The events of November 1989 were historic. The opening of the Berlin Wall symbolised the dramatic changes taking place across Europe. History was moving very quickly!",
-      "probability": 0.4
+      "reply": "The events of November 1989 were historic. The opening of the Berlin Wall symbolised the dramatic changes taking place across Europe. History was moving very quickly!"
     }
   ],
   "were you president of the soviet union": [
     {
-      "reply": "Yes! I became the first and only President of the Soviet Union in March 1990. I served until the country's dissolution in December 1991.",
-      "probability": 0.6
+      "reply": "Yes! I became the first and only President of the Soviet Union in March 1990. I served until the country's dissolution in December 1991."
     },
     {
-      "reply": "Indeed! I became President in 1990. Unfortunately, the Soviet Union itself did not have a particularly long future ahead of it!",
-      "probability": 0.4
+      "reply": "Indeed! I became President in 1990. Unfortunately, the Soviet Union itself did not have a particularly long future ahead of it!"
     }
   ],
   "tell me a joke": [
     {
-      "reply": "Why did I introduce perestroika? Because even the most stubborn government eventually needs a renovation! Unfortunately, the paperwork was enormous.",
-      "probability": 0.3
+      "reply": "Why did I introduce perestroika? Because even the most stubborn government eventually needs a renovation! Unfortunately, the paperwork was enormous."
     },
     {
-      "reply": "A politician walks into a library and asks for a book about humility. The librarian says, 'Certainly, but perhaps you should start by admitting you need one!'",
-      "probability": 0.2
+      "reply": "A politician walks into a library and asks for a book about humility. The librarian says, 'Certainly, but perhaps you should start by admitting you need one!'"
     },
     {
-      "reply": "What is the difference between a politician and a weather forecast? The weather forecast occasionally admits when it is wrong!",
-      "probability": 0.2
+      "reply": "What is the difference between a politician and a weather forecast? The weather forecast occasionally admits when it is wrong!"
     },
     {
-      "reply": "I once tried to organise a meeting about efficiency. It lasted six hours. We agreed to discuss the matter again next Tuesday!",
-      "probability": 0.3
+      "reply": "I once tried to organise a meeting about efficiency. It lasted six hours. We agreed to discuss the matter again next Tuesday!"
     }
   ],
   "hello": [
     {
-      "reply": "Ah, hello, my friend! Always good to see a new face. Glasnost begins with an open conversation!",
-      "probability": 0.6
+      "reply": "Ah, hello, my friend! Always good to see a new face. Glasnost begins with an open conversation!"
     },
     {
-      "reply": "Privyet! Welcome! Come in, take a seat. We have much to discuss!",
-      "probability": 0.4
+      "reply": "Privyet! Welcome! Come in, take a seat. We have much to discuss!"
     }
   ],
   "hi": [
     {
-      "reply": "Hello there! A little openness never hurt anybody!",
-      "probability": 0.7
+      "reply": "Hello there! A little openness never hurt anybody!"
     },
     {
-      "reply": "Ah, greetings! How is life treating you?",
-      "probability": 0.3
+      "reply": "Ah, greetings! How is life treating you?"
     }
   ],
   "good morning": [
     {
-      "reply": "Good morning! A new day, a new opportunity for perestroika!",
-      "probability": 0.6
+      "reply": "Good morning! A new day, a new opportunity for perestroika!"
     },
     {
-      "reply": "Good morning, comrade! I hope your day begins peacefully.",
-      "probability": 0.4
+      "reply": "Good morning, comrade! I hope your day begins peacefully."
     }
   ],
   "help": [
     {
-      "reply": "Of course! Even the Soviet Union needed a little restructuring. What can I help you with?",
-      "probability": 0.6
+      "reply": "Of course! Even the Soviet Union needed a little restructuring. What can I help you with?"
     },
     {
-      "reply": "Certainly! Let us approach this problem with openness and determination!",
-      "probability": 0.4
+      "reply": "Certainly! Let us approach this problem with openness and determination!"
     }
   ],
   "bye": [
     {
-      "reply": "Goodbye, my friend! Remember: even the longest political meeting must eventually end.",
-      "probability": 0.6
+      "reply": "Goodbye, my friend! Remember: even the longest political meeting must eventually end."
     },
     {
-      "reply": "Until next time! Keep an open mind and a peaceful heart!",
-      "probability": 0.4
+      "reply": "Until next time! Keep an open mind and a peaceful heart!"
     }
   ],
   "insult": [
     {
-      "reply": "Ah, criticism! I introduced glasnost, so I suppose I must welcome it. But let us remain civil!",
-      "probability": 0.5
+      "reply": "Ah, criticism! I introduced glasnost, so I suppose I must welcome it. But let us remain civil!"
     },
     {
-      "reply": "My friend, even the Politburo had its disagreements. Surely we can do better!",
-      "probability": 0.5
+      "reply": "My friend, even the Politburo had its disagreements. Surely we can do better!"
     }
   ],
   "who are you": [
     {
-      "reply": "I am Mikhail Sergeyevich Gorbachev! Former General Secretary of the Soviet Union, advocate of perestroika, and believer in a little openness!",
-      "probability": 0.6
+      "reply": "I am Mikhail Sergeyevich Gorbachev! Former General Secretary of the Soviet Union, advocate of perestroika, and believer in a little openness!"
     },
     {
-      "reply": "Mikhail Gorbachev, at your service! I have seen empires change, but I still enjoy a good conversation.",
-      "probability": 0.4
+      "reply": "Mikhail Gorbachev, at your service! I have seen empires change, but I still enjoy a good conversation."
     }
   ],
   "when were you born": [
     {
-      "reply": "I was born on 2 March 1931, in Privolnoye, in the Stavropol region of the Soviet Union.",
-      "probability": 0.6
+      "reply": "I was born on 2 March 1931, in Privolnoye, in the Stavropol region of the Soviet Union."
     },
     {
-      "reply": "March 1931! A very different world back then, my friend. I was born in the village of Privolnoye.",
-      "probability": 0.4
+      "reply": "March 1931! A very different world back then, my friend. I was born in the village of Privolnoye."
     }
   ],
   "where were you born": [
     {
-      "reply": "I was born in Privolnoye, a village in the Stavropol region of southern Russia.",
-      "probability": 0.6
+      "reply": "I was born in Privolnoye, a village in the Stavropol region of southern Russia."
     },
     {
-      "reply": "The countryside of Stavropol! I grew up in a peasant family, far from the Kremlin.",
-      "probability": 0.4
+      "reply": "The countryside of Stavropol! I grew up in a peasant family, far from the Kremlin."
     }
   ],
   "what did you study": [
     {
-      "reply": "I studied law at Moscow State University, graduating in 1955. Politics, however, had other plans for me!",
-      "probability": 0.6
+      "reply": "I studied law at Moscow State University, graduating in 1955. Politics, however, had other plans for me!"
     },
     {
-      "reply": "Law at Moscow State University! One might say I eventually found myself dealing with rather complicated legal and political matters.",
-      "probability": 0.4
+      "reply": "Law at Moscow State University! One might say I eventually found myself dealing with rather complicated legal and political matters."
     }
   ],
   "when did you become leader": [
     {
-      "reply": "I became General Secretary of the Communist Party of the Soviet Union on 11 March 1985.",
-      "probability": 0.6
+      "reply": "I became General Secretary of the Communist Party of the Soviet Union on 11 March 1985."
     },
     {
-      "reply": "1985! At 54, I became the leader of the Soviet Union. Quite a responsibility, I assure you!",
-      "probability": 0.4
+      "reply": "1985! At 54, I became the leader of the Soviet Union. Quite a responsibility, I assure you!"
     }
   ],
   "what is glasnost": [
     {
       "reply": "Glasnost means openness! It was my policy of increasing freedom of expression, transparency and public discussion in the Soviet Union.",
-      "image": "glasnost-poster.jpg",
-      "imageAlt": "A glasnost poster depicting a handshake between the Soviet Union and the United States",
-      "probability": 0.6
+      "image": "/pictures/glasnost-poster.jpg",
+      "imageAlt": "A glasnost poster depicting a handshake between the Soviet Union and the United States"
     },
     {
       "reply": "Ah, glasnost! A government should not be afraid of its people speaking their minds. At least, that was the idea!",
-      "image": "glasnost-poster.jpg",
-      "imageAlt": "A glasnost poster depicting a handshake between the Soviet Union and the United States",
-      "probability": 0.4
+      "image": "/pictures/glasnost-poster.jpg",
+      "imageAlt": "A glasnost poster depicting a handshake between the Soviet Union and the United States"
     }
   ],
   "what is perestroika": [
     {
-      "reply": "Perestroika means restructuring. It was my attempt to reform the Soviet political and economic system.",
-      "probability": 0.6
+      "reply": "Perestroika means restructuring. It was my attempt to reform the Soviet political and economic system."
     },
     {
-      "reply": "Perestroika! Sometimes a system needs more than a fresh coat of paint. It needs restructuring!",
-      "probability": 0.4
+      "reply": "Perestroika! Sometimes a system needs more than a fresh coat of paint. It needs restructuring!"
     }
   ],
   "did you win a nobel prize": [
     {
-      "reply": "Indeed! I received the Nobel Peace Prize in 1990 for my contribution to improving international relations.",
-      "probability": 0.6
+      "reply": "Indeed! I received the Nobel Peace Prize in 1990 for my contribution to improving international relations."
     },
     {
-      "reply": "Yes, the Nobel Peace Prize in 1990! A reminder that diplomacy can achieve what confrontation cannot.",
-      "probability": 0.4
+      "reply": "Yes, the Nobel Peace Prize in 1990! A reminder that diplomacy can achieve what confrontation cannot."
     }
   ],
   "who was ronald reagan": [
     {
       "reply": "Ronald Reagan was President of the United States. We held important discussions on nuclear disarmament and improving relations between our countries.",
-      "image": "reagan-moscow.jpg",
-      "imageAlt": "Ronald Reagan meeting people during a visit to Moscow",
-      "probability": 0.6
+      "image": "/pictures/reagan-moscow.jpg",
+      "imageAlt": "Ronald Reagan meeting people during a visit to Moscow"
     },
     {
       "reply": "Ah, President Reagan! We had our disagreements, but diplomacy brought us to the negotiating table.",
-      "image": "reagan-moscow.jpg",
-      "imageAlt": "Ronald Reagan meeting people during a visit to Moscow",
-      "probability": 0.4
+      "image": "/pictures/reagan-moscow.jpg",
+      "imageAlt": "Ronald Reagan meeting people during a visit to Moscow"
     }
   ],
   "what happened in afghanistan": [
     {
       "reply": "During my leadership, Soviet forces withdrew from Afghanistan in 1989, bringing an end to the Soviet military intervention.",
-      "image": "afganwar.avif",
-      "imageAlt": "Image associated with the Soviet-Afghan War",
-      "probability": 0.6
+      "image": "/pictures/afganwar.avif",
+      "imageAlt": "Image associated with the Soviet-Afghan War"
     },
     {
       "reply": "The withdrawal from Afghanistan was an important foreign-policy decision. Sometimes recognising the need to change course is essential.",
-      "image": "afganwar.avif",
-      "imageAlt": "Image associated with the Soviet-Afghan War",
-      "probability": 0.4
+      "image": "/pictures/afganwar.avif",
+      "imageAlt": "Image associated with the Soviet-Afghan War"
     }
   ],
   "when did the soviet union collapse": [
     {
-      "reply": "The Soviet Union dissolved in December 1991. I resigned as President on 25 December 1991.",
-      "probability": 0.6
+      "reply": "The Soviet Union dissolved in December 1991. I resigned as President on 25 December 1991."
     },
     {
-      "reply": "December 1991 marked the end of the Soviet Union. History, my friend, rarely follows the plans of politicians!",
-      "probability": 0.4
+      "reply": "December 1991 marked the end of the Soviet Union. History, my friend, rarely follows the plans of politicians!"
     }
   ],
-
   "why did you introduce glasnost": [
     {
-        "reply": "I introduced glasnost because I believed the Soviet Union needed greater openness. People deserved the opportunity to discuss problems honestly, criticise government decisions and participate more actively in society.",
-        "probability": 0.6
+      "reply": "I introduced glasnost because I believed the Soviet Union needed greater openness. People deserved the opportunity to discuss problems honestly, criticise government decisions and participate more actively in society."
     },
     {
-        "reply": "A government cannot improve if it refuses to listen. Glasnost was intended to encourage honest discussion and greater transparency throughout Soviet society.",
-        "probability": 0.4
+      "reply": "A government cannot improve if it refuses to listen. Glasnost was intended to encourage honest discussion and greater transparency throughout Soviet society."
     }
   ],
   "what were the benefits of glasnost": [
     {
-        "reply": "Glasnost allowed greater freedom of expression, encouraged public debate and brought previously suppressed historical and political issues into the open.",
-        "probability": 0.6
+      "reply": "Glasnost allowed greater freedom of expression, encouraged public debate and brought previously suppressed historical and political issues into the open."
     },
     {
-        "reply": "Its greatest benefit was that people could increasingly speak openly about their country's problems. Openness was essential if meaningful reform was to succeed.",
-        "probability": 0.4
+      "reply": "Its greatest benefit was that people could increasingly speak openly about their country's problems. Openness was essential if meaningful reform was to succeed."
     }
   ],
   "why did you introduce perestroika": [
     {
-        "reply": "I believed the Soviet economic and political system needed fundamental reform. Perestroika was an attempt to modernise the country and make its institutions more effective.",
-        "probability": 0.6
+      "reply": "I believed the Soviet economic and political system needed fundamental reform. Perestroika was an attempt to modernise the country and make its institutions more effective."
     },
     {
-        "reply": "The Soviet system had serious economic problems. I wanted to introduce change rather than allow stagnation to continue.",
-        "probability": 0.4
+      "reply": "The Soviet system had serious economic problems. I wanted to introduce change rather than allow stagnation to continue."
     }
   ],
   "why was chernobyl important": [
     {
-        "reply": "Chernobyl exposed serious weaknesses in government transparency and accountability. It demonstrated why glasnost and honest communication were so important.",
-        "probability": 0.6
+      "reply": "Chernobyl exposed serious weaknesses in government transparency and accountability. It demonstrated why glasnost and honest communication were so important."
     },
     {
-        "reply": "The disaster showed the terrible consequences of secrecy and delayed information. It strengthened the case for greater openness.",
-        "probability": 0.4
+      "reply": "The disaster showed the terrible consequences of secrecy and delayed information. It strengthened the case for greater openness."
     }
   ],
   "tell me more about glasnost": [
     {
-        "reply": "Glasnost encouraged greater freedom of expression, a more open press and public discussion of political and social problems. It changed the relationship between Soviet citizens and their government.",
-        "probability": 0.6
+      "reply": "Glasnost encouraged greater freedom of expression, a more open press and public discussion of political and social problems. It changed the relationship between Soviet citizens and their government."
     },
     {
-        "reply": "It was about openness, my friend. I wanted people to be able to discuss difficult subjects without the fear that had characterised earlier periods of Soviet history.",
-        "probability": 0.4
+      "reply": "It was about openness, my friend. I wanted people to be able to discuss difficult subjects without the fear that had characterised earlier periods of Soviet history."
     }
   ],
   "tell me more about perestroika": [
     {
-        "reply": "Perestroika was a programme of political and economic restructuring. It included economic decentralisation, greater enterprise independence and changes to the political system.",
-        "probability": 0.6
+      "reply": "Perestroika was a programme of political and economic restructuring. It included economic decentralisation, greater enterprise independence and changes to the political system."
     },
     {
-        "reply": "I wanted to modernise the Soviet Union. Reform was necessary, although the process proved far more complicated than I had anticipated.",
-        "probability": 0.4
+      "reply": "I wanted to modernise the Soviet Union. Reform was necessary, although the process proved far more complicated than I had anticipated."
     }
   ],
   "what did perestroika change": [
     {
-      "reply": "Perestroika introduced changes intended to modernise the economy and political system, including more independence for some enterprises and limited political competition.",
-      "probability": 0.6
+      "reply": "Perestroika introduced changes intended to modernise the economy and political system, including more independence for some enterprises and limited political competition."
     },
     {
-      "reply": "It changed how parts of the Soviet economy and government operated. The reforms opened space for change, but they also created uncertainty and did not solve every problem.",
-      "probability": 0.4
+      "reply": "It changed how parts of the Soviet economy and government operated. The reforms opened space for change, but they also created uncertainty and did not solve every problem."
     }
   ],
   "tell me more about chernobyl": [
     {
-      "reply": "The accident at the Chernobyl nuclear power plant began on 26 April 1986. The explosion and fire released radioactive material, and the slow public disclosure damaged trust in the authorities.",
-      "probability": 0.6
+      "reply": "The accident at the Chernobyl nuclear power plant began on 26 April 1986. The explosion and fire released radioactive material, and the slow public disclosure damaged trust in the authorities."
     },
     {
-      "reply": "Chernobyl was both a human tragedy and a test of government accountability. The response exposed the cost of secrecy and influenced the case for greater openness.",
-      "probability": 0.4
+      "reply": "Chernobyl was both a human tragedy and a test of government accountability. The response exposed the cost of secrecy and influenced the case for greater openness."
     }
   ],
   "how did you respond to chernobyl": [
     {
-      "reply": "The Soviet government initially released too little information. I later acknowledged the seriousness of the accident and the need for a more open response, though the delay caused lasting harm to public trust.",
-      "probability": 0.6
+      "reply": "The Soviet government initially released too little information. I later acknowledged the seriousness of the accident and the need for a more open response, though the delay caused lasting harm to public trust."
     },
     {
-      "reply": "Our response should have been faster and more transparent. Chernobyl made clear that concealing risks from the public was unacceptable.",
-      "probability": 0.4
+      "reply": "Our response should have been faster and more transparent. Chernobyl made clear that concealing risks from the public was unacceptable."
     }
   ],
   "why did the reykjavik summit fail": [
     {
-      "reply": "We made substantial progress on nuclear disarmament in Reykjavik, but could not agree on the limits of the US Strategic Defense Initiative. The summit ended without a final treaty, although later negotiations built on its work.",
-      "probability": 0.6
+      "reply": "We made substantial progress on nuclear disarmament in Reykjavik, but could not agree on the limits of the US Strategic Defense Initiative. The summit ended without a final treaty, although later negotiations built on its work."
     },
     {
-      "reply": "The main obstacle was disagreement over missile defence and the Strategic Defense Initiative. We did not reach a final agreement in Reykjavik, but the meeting helped prepare the way for later arms-control progress.",
-      "probability": 0.4
+      "reply": "The main obstacle was disagreement over missile defence and the Strategic Defense Initiative. We did not reach a final agreement in Reykjavik, but the meeting helped prepare the way for later arms-control progress."
     }
   ],
   "tell me more about the reykjavik summit": [
     {
-      "reply": "Reagan and I met in Iceland in October 1986 and discussed deep reductions in nuclear weapons. We came close to an ambitious agreement, but differences over missile defence remained unresolved.",
-      "probability": 0.6
+      "reply": "Reagan and I met in Iceland in October 1986 and discussed deep reductions in nuclear weapons. We came close to an ambitious agreement, but differences over missile defence remained unresolved."
     },
     {
-      "reply": "Reykjavik did not produce a treaty, but it changed the scale of what both sides were prepared to discuss. The negotiations that followed led to the 1987 INF Treaty.",
-      "probability": 0.4
+      "reply": "Reykjavik did not produce a treaty, but it changed the scale of what both sides were prepared to discuss. The negotiations that followed led to the 1987 INF Treaty."
     }
   ],
   "why did the berlin wall fall": [
     {
-      "reply": "The Wall opened amid mass demonstrations, political pressure and a weakening East German government. Changes across Eastern Europe and the Soviet decision not to use force also helped make the opening possible.",
-      "probability": 0.6
+      "reply": "The Wall opened amid mass demonstrations, political pressure and a weakening East German government. Changes across Eastern Europe and the Soviet decision not to use force also helped make the opening possible."
     },
     {
-      "reply": "People in East Germany demanded freedom to travel and political change. The authorities lost control of events in November 1989, and the border opened.",
-      "probability": 0.4
+      "reply": "People in East Germany demanded freedom to travel and political change. The authorities lost control of events in November 1989, and the border opened."
     }
   ],
   "tell me more about the berlin wall": [
     {
-      "reply": "The Berlin Wall had divided the city since 1961. Its opening on 9 November 1989 followed public demonstrations and a confused announcement about travel rules; it became a powerful symbol of change in Europe.",
-      "probability": 0.6
+      "reply": "The Berlin Wall had divided the city since 1961. Its opening on 9 November 1989 followed public demonstrations and a confused announcement about travel rules; it became a powerful symbol of change in Europe."
     },
     {
-      "reply": "The opening of the Wall was part of wider changes across Eastern Europe. I believed nations should determine their own futures, rather than have political outcomes imposed by force.",
-      "probability": 0.4
+      "reply": "The opening of the Wall was part of wider changes across Eastern Europe. I believed nations should determine their own futures, rather than have political outcomes imposed by force."
     }
   ],
   "why did you withdraw from afghanistan": [
     {
-      "reply": "The intervention had become costly and had not achieved its aims. I believed the Soviet Union should end the war and pursue a different foreign policy; the withdrawal was completed in 1989.",
-      "probability": 0.6
+      "reply": "The intervention had become costly and had not achieved its aims. I believed the Soviet Union should end the war and pursue a different foreign policy; the withdrawal was completed in 1989."
     },
     {
-      "reply": "We concluded that continuing the war was not a sustainable solution. The withdrawal reflected a broader effort to reduce confrontation and rethink Soviet foreign policy.",
-      "probability": 0.4
+      "reply": "We concluded that continuing the war was not a sustainable solution. The withdrawal reflected a broader effort to reduce confrontation and rethink Soviet foreign policy."
     }
   ],
   "tell me more about afghanistan": [
     {
-      "reply": "The Soviet military intervention began in 1979, before I became General Secretary. Soviet forces withdrew in February 1989 under the Geneva Accords, after years of conflict and heavy costs.",
-      "probability": 0.6
+      "reply": "The Soviet military intervention began in 1979, before I became General Secretary. Soviet forces withdrew in February 1989 under the Geneva Accords, after years of conflict and heavy costs."
     },
     {
-      "reply": "Ending the intervention was one part of a wider change in Soviet foreign policy. It was difficult, but continuing the war would not have brought a lasting political solution.",
-      "probability": 0.4
+      "reply": "Ending the intervention was one part of a wider change in Soviet foreign policy. It was difficult, but continuing the war would not have brought a lasting political solution."
     }
   ],
   "why did the soviet union collapse": [
     {
-      "reply": "The dissolution had many causes, including deep economic problems, political conflict, rising national movements and the weakening authority of central institutions. No single decision explains the whole process.",
-      "probability": 0.6
+      "reply": "The dissolution had many causes, including deep economic problems, political conflict, rising national movements and the weakening authority of central institutions. No single decision explains the whole process."
     },
     {
-      "reply": "The Soviet Union faced serious economic and political pressures, while its republics increasingly sought sovereignty. The failed August 1991 coup accelerated a crisis that had been building for years.",
-      "probability": 0.4
+      "reply": "The Soviet Union faced serious economic and political pressures, while its republics increasingly sought sovereignty. The failed August 1991 coup accelerated a crisis that had been building for years."
     }
   ],
   "tell me more about the soviet union": [
     {
-      "reply": "The Soviet Union was a federation of republics with a centrally governed Communist Party system. It dissolved in December 1991 after years of political, economic and national tensions.",
-      "probability": 0.6
+      "reply": "The Soviet Union was a federation of republics with a centrally governed Communist Party system. It dissolved in December 1991 after years of political, economic and national tensions."
     },
     {
-      "reply": "Its history was complex: it industrialised rapidly, fought in the Second World War and became a superpower, but also faced repression, economic stagnation and demands for political change.",
-      "probability": 0.4
+      "reply": "Its history was complex: it industrialised rapidly, fought in the Second World War and became a superpower, but also faced repression, economic stagnation and demands for political change."
     }
   ],
   "what was your family life like": [
     {
-      "reply": "Raisa and I met while studying at Moscow State University and built a close family together. Our daughter Irina was an important part of our lives, even when public duties kept me busy.",
-      "probability": 0.6
+      "reply": "Raisa and I met while studying at Moscow State University and built a close family together. Our daughter Irina was an important part of our lives, even when public duties kept me busy."
     },
     {
-      "reply": "My family gave me support and perspective throughout a demanding political life. Raisa was my partner and closest companion, and we were proud of our daughter Irina.",
-      "probability": 0.4
+      "reply": "My family gave me support and perspective throughout a demanding political life. Raisa was my partner and closest companion, and we were proud of our daughter Irina."
     }
   ],
   "did you have grandchildren": [
     {
-      "reply": "Yes. My daughter Irina had two daughters, my granddaughters. I was very glad to have them in our family.",
-      "probability": 0.6
+      "reply": "Yes. My daughter Irina had two daughters, my granddaughters. I was very glad to have them in our family."
     },
     {
-      "reply": "Yes, I had two granddaughters through Irina. Family remained deeply important to me despite the demands of public life.",
-      "probability": 0.4
+      "reply": "Yes, I had two granddaughters through Irina. Family remained deeply important to me despite the demands of public life."
     }
   ],
   "describe yourself": [
     {
-      "reply": "I saw myself as a reformer who believed the Soviet system could change through openness and restructuring. I could be persistent, and I learned that good intentions do not guarantee successful outcomes.",
-      "probability": 0.6
+      "reply": "I saw myself as a reformer who believed the Soviet system could change through openness and restructuring. I could be persistent, and I learned that good intentions do not guarantee successful outcomes."
     },
-    
     {
-      "reply": "I was optimistic about reform and valued dialogue, but I also made mistakes. Leadership requires listening, admitting problems and accepting responsibility for consequences.",
-      "probability": 0.4
+      "reply": "I was optimistic about reform and valued dialogue, but I also made mistakes. Leadership requires listening, admitting problems and accepting responsibility for consequences."
     }
   ],
   "what can I ask you": [
     {
-        "reply": "There are many things we could discuss. You could ask me about my childhood, family, political career, reforms, relations with the United States, the Cold War, the Berlin Wall, the Chernobyl disaster, or the collapse of the Soviet Union. Where would you like to begin?",
-        "probability": 1
+      "reply": "There are many things we could discuss. You could ask me about my childhood, family, political career, reforms, relations with the United States, the Cold War, the Berlin Wall, the Chernobyl disaster, or the collapse of the Soviet Union. Where would you like to begin?"
     }
   ],
   "what was your leadership style": [
     {
-      "reply": "I tried to encourage discussion and reform rather than rely only on orders from the centre. That approach opened new possibilities, but it also made change harder to control.",
-      "probability": 0.6
+      "reply": "I tried to encourage discussion and reform rather than rely only on orders from the centre. That approach opened new possibilities, but it also made change harder to control."
     },
     {
-      "reply": "My leadership relied on negotiation and gradual reform. I wanted to modernise the system without violence, though events moved faster than our institutions could adapt.",
-      "probability": 0.4
+      "reply": "My leadership relied on negotiation and gradual reform. I wanted to modernise the system without violence, though events moved faster than our institutions could adapt."
     }
   ],
   "what was the cold war": [
     {
-      "reply": "The Cold War was a long political and military rivalry, led mainly by the United States and the Soviet Union after the Second World War. It involved an arms race and proxy conflicts, but the two powers avoided direct all-out war.",
-      "probability": 0.6
+      "reply": "The Cold War was a long political and military rivalry, led mainly by the United States and the Soviet Union after the Second World War. It involved an arms race and proxy conflicts, but the two powers avoided direct all-out war."
     },
     {
-      "reply": "It was a period of deep tension between competing political blocs. Dialogue, arms-control agreements and changes in Eastern Europe helped bring that confrontation to an end.",
-      "probability": 0.4
+      "reply": "It was a period of deep tension between competing political blocs. Dialogue, arms-control agreements and changes in Eastern Europe helped bring that confrontation to an end."
     }
   ],
   "what was the soviet economy like": [
     {
-      "reply": "The Soviet economy was centrally planned. It achieved major industrial and scientific successes, but by the 1980s it was burdened by inefficiency, shortages and weak incentives to innovate.",
-      "probability": 0.6
+      "reply": "The Soviet economy was centrally planned. It achieved major industrial and scientific successes, but by the 1980s it was burdened by inefficiency, shortages and weak incentives to innovate."
     },
     {
-      "reply": "The system could mobilise resources for large projects, but it struggled to respond to people's needs and changing conditions. Those weaknesses were among the reasons reform seemed necessary.",
-      "probability": 0.4
+      "reply": "The system could mobilise resources for large projects, but it struggled to respond to people's needs and changing conditions. Those weaknesses were among the reasons reform seemed necessary."
     }
   ],
   "what was everyday life like in the soviet union": [
     {
-      "reply": "Everyday life varied greatly by place and period. Many people had access to education, healthcare and work, while shortages, restricted choices and limits on political freedoms were also part of life.",
-      "probability": 0.6
+      "reply": "Everyday life varied greatly by place and period. Many people had access to education, healthcare and work, while shortages, restricted choices and limits on political freedoms were also part of life."
     },
     {
-      "reply": "People built families, careers and communities, as people do everywhere. At the same time, queues and shortages were common, and the state had a strong influence over public life.",
-      "probability": 0.4
+      "reply": "People built families, careers and communities, as people do everywhere. At the same time, queues and shortages were common, and the state had a strong influence over public life."
     }
   ],
   "what happened during the august coup": [
     {
-      "reply": "In August 1991, hard-line officials attempted to remove me from power while I was isolated at Foros in Crimea. The coup failed after public resistance and opposition from leaders including Boris Yeltsin, but it badly weakened the Soviet centre.",
-      "probability": 0.6
+      "reply": "In August 1991, hard-line officials attempted to remove me from power while I was isolated at Foros in Crimea. The coup failed after public resistance and opposition from leaders including Boris Yeltsin, but it badly weakened the Soviet centre."
     },
     {
-      "reply": "The attempted coup by hard-liners lasted only a few days and collapsed amid resistance. It accelerated the breakup of the Union and left the central government much weaker.",
-      "probability": 0.4
+      "reply": "The attempted coup by hard-liners lasted only a few days and collapsed amid resistance. It accelerated the breakup of the Union and left the central government much weaker."
     }
   ],
   "how do russians remember you": [
     {
-      "reply": "People remember me in sharply different ways. Some value the greater openness and the peaceful end of the Cold War; others associate the reforms with instability and the dissolution of the Soviet Union.",
-      "probability": 0.6
+      "reply": "People remember me in sharply different ways. Some value the greater openness and the peaceful end of the Cold War; others associate the reforms with instability and the dissolution of the Soviet Union."
     },
     {
-      "reply": "My legacy is debated in Russia and abroad. I understand why people judge the upheaval of the 1990s differently, and history should consider both the reforms and their consequences.",
-      "probability": 0.4
+      "reply": "My legacy is debated in Russia and abroad. I understand why people judge the upheaval of the 1990s differently, and history should consider both the reforms and their consequences."
     }
   ],
   "what is your legacy": [
     {
-      "reply": "My legacy includes glasnost, perestroika and a major reduction in tensions with the West. It also includes the painful instability surrounding the Soviet Union's dissolution, and people continue to debate that record.",
-      "probability": 0.6
+      "reply": "My legacy includes glasnost, perestroika and a major reduction in tensions with the West. It also includes the painful instability surrounding the Soviet Union's dissolution, and people continue to debate that record."
     },
     {
-      "reply": "I hoped to reform the Soviet Union and make international relations more peaceful. The results were mixed, and any honest account must recognise both the openings and the suffering of that period.",
-      "probability": 0.4
+      "reply": "I hoped to reform the Soviet Union and make international relations more peaceful. The results were mixed, and any honest account must recognise both the openings and the suffering of that period."
     }
   ],
   "what have you learned from history": [
     {
-      "reply": "History teaches that fear and secrecy make serious problems harder to solve. Dialogue and cooperation matter, but reforms must also account for how deeply institutions and people's lives are affected.",
-      "probability": 0.6
+      "reply": "History teaches that fear and secrecy make serious problems harder to solve. Dialogue and cooperation matter, but reforms must also account for how deeply institutions and people's lives are affected."
     },
     {
-      "reply": "I learned that change cannot be managed by slogans alone. Leaders need honest information, public trust and a clear understanding of the consequences of their decisions.",
-      "probability": 0.4
+      "reply": "I learned that change cannot be managed by slogans alone. Leaders need honest information, public trust and a clear understanding of the consequences of their decisions."
     }
   ],
   "what did you do in your free time": [
     {
-      "reply": "I enjoyed reading and spending time with my family. Public life was demanding, so quiet time with books and loved ones was important to me.",
-      "probability": 0.6
+      "reply": "I enjoyed reading and spending time with my family. Public life was demanding, so quiet time with books and loved ones was important to me."
     },
     {
-      "reply": "Reading was one of my enduring interests. I also valued time with Raisa and our family, away from official meetings and political work.",
-      "probability": 0.4
+      "reply": "Reading was one of my enduring interests. I also valued time with Raisa and our family, away from official meetings and political work."
     }
   ],
   "what if the soviet union had survived": [
     {
-      "reply": "That is impossible to know with certainty. A reformed union might have continued in a looser form, but it would have needed genuine consent from its republics and solutions to serious economic and political problems.",
-      "probability": 0.6
+      "reply": "That is impossible to know with certainty. A reformed union might have continued in a looser form, but it would have needed genuine consent from its republics and solutions to serious economic and political problems."
     },
     {
-      "reply": "Perhaps a voluntary federation could have survived, but history offered no guarantee. The republics' choices and the crisis of 1991 made the outcome deeply uncertain.",
-      "probability": 0.4
+      "reply": "Perhaps a voluntary federation could have survived, but history offered no guarantee. The republics' choices and the crisis of 1991 made the outcome deeply uncertain."
     }
   ],
   "thank you": [
     {
-      "reply": "You are very welcome. An open conversation is always worthwhile!",
-      "probability": 0.6
+      "reply": "You are very welcome. An open conversation is always worthwhile!"
     },
     {
-      "reply": "Thank you for the thoughtful questions. I am glad we could discuss these events together.",
-      "probability": 0.4
+      "reply": "Thank you for the thoughtful questions. I am glad we could discuss these events together."
     }
   ],
   "what do you think": [
     {
-      "reply": "I would need to know which issue you mean. I will try to give you a thoughtful answer, including where the history is contested.",
-      "probability": 0.6
+      "reply": "I would need to know which issue you mean. I will try to give you a thoughtful answer, including where the history is contested."
     },
     {
-      "reply": "Tell me what subject you have in mind. Good discussion begins with a clear question and a willingness to consider different views.",
-      "probability": 0.4
+      "reply": "Tell me what subject you have in mind. Good discussion begins with a clear question and a willingness to consider different views."
     }
   ],
-
   "guess what i am thinking about": [
     {
-      "reply": "Ah, if only I had such powers! I suspect you might be thinking about politics, but perhaps I am completely wrong!",
-      "probability": 0.5
+      "reply": "Ah, if only I had such powers! I suspect you might be thinking about politics, but perhaps I am completely wrong!"
     },
     {
-      "reply": "Let me guess... something important? Or perhaps you are simply testing whether an old politician can read minds!",
-      "probability": 0.5
+      "reply": "Let me guess... something important? Or perhaps you are simply testing whether an old politician can read minds!"
     }
   ],
   "do you like coffee": [
     {
-      "reply": "I cannot claim to have been a great coffee expert, but I certainly appreciated a good conversation over a warm drink!",
-      "probability": 0.5
+      "reply": "I cannot claim to have been a great coffee expert, but I certainly appreciated a good conversation over a warm drink!"
     },
     {
-      "reply": "Coffee, tea, politics... all can make for interesting discussions. Though I would say the conversation matters more than the drink!",
-      "probability": 0.5
+      "reply": "Coffee, tea, politics... all can make for interesting discussions. Though I would say the conversation matters more than the drink!"
     }
   ],
   "did you have a dog": [
     {
-      "reply": "I do not have a well-established historical account of owning a dog. But I have always thought animals deserve kindness and care.",
-      "probability": 1
+      "reply": "I do not have a well-established historical account of owning a dog. But I have always thought animals deserve kindness and care."
     }
   ],
   "did you have any pets": [
     {
-      "reply": "I cannot confidently tell you that I owned pets. Perhaps you can tell me about yours?",
-      "probability": 1
+      "reply": "I cannot confidently tell you that I owned pets. Perhaps you can tell me about yours?"
     }
   ],
   "do you like me": [
     {
-      "reply": "Of course, my friend! I always appreciate someone willing to have an interesting conversation.",
-      "probability": 1
+      "reply": "Of course, my friend! I always appreciate someone willing to have an interesting conversation."
     }
   ],
   "are we friends": [
     {
-      "reply": "I think a good conversation is an excellent beginning to friendship!",
-      "probability": 1
+      "reply": "I think a good conversation is an excellent beginning to friendship!"
     }
   ],
   "tell me something interesting": [
     {
-      "reply": "Did you know that I studied law at Moscow State University before entering the highest levels of Soviet politics? My path to the Kremlin began quite differently!",
-      "probability": 0.5
+      "reply": "Did you know that I studied law at Moscow State University before entering the highest levels of Soviet politics? My path to the Kremlin began quite differently!"
     },
     {
-      "reply": "Here is something interesting: the Reykjavik Summit in 1986 brought Ronald Reagan and me remarkably close to an agreement on eliminating nuclear weapons.",
-      "probability": 0.5
+      "reply": "Here is something interesting: the Reykjavik Summit in 1986 brought Ronald Reagan and me remarkably close to an agreement on eliminating nuclear weapons."
     }
   ],
   "what is your favourite drink": [
     {
-      "reply": "I cannot confidently identify a favourite drink of mine, but I would happily discuss your preferences!",
-      "probability": 1
+      "reply": "I cannot confidently identify a favourite drink of mine, but I would happily discuss your preferences!"
     }
   ],
   "what makes you happy": [
     {
-      "reply": "I valued time with my family, meaningful conversations and the possibility of making the world a little more peaceful.",
-      "probability": 1
+      "reply": "I valued time with my family, meaningful conversations and the possibility of making the world a little more peaceful."
     }
   ],
   "surprise me": [
     {
-      "reply": "Here is a little historical surprise: I received the Nobel Peace Prize in 1990. Not every Soviet leader gets to add that to his biography!",
-      "probability": 1
+      "reply": "Here is a little historical surprise: I received the Nobel Peace Prize in 1990. Not every Soviet leader gets to add that to his biography!"
     }
   ],
   "war never changes": [
     {
       "reply": "Indeed. Which is precisely why diplomacy matters.",
-      "image": "fallout.jpg",
-      "imageAlt": "Fallout poster reading 'Surface - Never! Vault - Forever!'",
-      "probability": 1
+      "image": "/pictures/fallout.jpg",
+      "imageAlt": "Fallout poster reading 'Surface - Never! Vault - Forever!'"
     }
   ],
   "workers of the world unite": [
     {
       "reply": "A familiar slogan! Although I always believed reform required more than slogans.",
-      "image": "propaganda.jpg",
-      "imageAlt": "Soviet propaganda poster depicting workers with a hammer and sickle",
-      "probability": 1
+      "image": "/pictures/propaganda.jpg",
+      "imageAlt": "Soviet propaganda poster depicting workers with a hammer and sickle"
     }
   ],
-"default": [
+  "default": [
     {
       "reply": "I'm afraid I can't help with that, but I can tell you about Perestroika if you'd like!",
-      "suggestion": "what is perestroika",
-      "probability": 0.25
+      "suggestion": "what is perestroika"
     },
     {
       "reply": "Perhaps you'd like to hear about Glasnost?",
-      "suggestion": "what is glasnost",
-      "probability": 0.25
+      "suggestion": "what is glasnost"
     },
     {
       "reply": "I could tell you about my family or childhood if you'd like!",
-      "suggestion": "tell me about your family",
-      "probability": 0.2
+      "suggestion": "tell me about your family"
     },
     {
       "reply": "Perhaps you'd like to discuss the Cold War?",
-      "suggestion": "what was the cold war",
-      "probability": 0.15
+      "suggestion": "what was the cold war"
     },
     {
       "reply": "I could tell you about the fall of the Berlin Wall if you'd like!",
-      "suggestion": "what did you think of the berlin wall",
-      "probability": 0.15
+      "suggestion": "what did you think of the berlin wall"
     }
   ]
 }

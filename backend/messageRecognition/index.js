@@ -45,11 +45,20 @@ function findBestMatch(userMessage, context = null) {
         ? resolveReference(userMessage, context)
         : userMessage;
     const input = normaliseText(resolvedMessage);
+    /**
+     * Attach the detected follow-up type to a recognition result.
+     * @param {object} match
+     * @returns {object}
+     */
     const withFollowUpMetadata = match => ({
         ...match,
         isFollowUp: followUp.isFollowUp,
         followUpType: followUp.type
     });
+    /**
+     * Reuse the current response when a short follow-up has no independent match.
+     * @returns {object|null}
+     */
     const useContextFallback = () => {
         const responseKey = context?.previousResponseKey;
         if (!followUp.isFollowUp || !responseKeys.has(responseKey)) {
@@ -104,6 +113,10 @@ function findBestMatch(userMessage, context = null) {
     const selectedMatches = useCorrected ? correctedMatches : originalMatches;
     const bestMatch = selectedMatches[0];
     const secondBest = selectedMatches[1];
+    /**
+     * Suggest the runner-up when the top match is weak or too close to distinguish.
+     * @returns {object|null}
+     */
     const createSuggestionFallback = () => {
     if (!secondBest || secondBest.score < MIN_TFIDF_SCORE) {
         return null;

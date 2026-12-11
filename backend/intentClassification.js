@@ -578,6 +578,11 @@ const INTENT_MAP = {
     "you are welcome": "gratitude"
 };
 
+/**
+ * Return the broad intent category assigned to a canonical response key.
+ * @param {string} responseKey
+ * @returns {string}
+ */
 function classifyIntent(responseKey) {
     return INTENT_MAP[responseKey] || "unknown";
 }

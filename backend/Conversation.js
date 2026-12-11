@@ -45,6 +45,14 @@ const conversationSchema = new mongoose.Schema({
             type: String,
             default: null
         },
+        lastSuggestedResponseKey: {
+            type: String,
+            default: null
+        },
+        completedTopicResponses: {
+            type: [String],
+            default: []
+        },
         lastUpdated: {
             type: Date,
             default: null

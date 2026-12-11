@@ -1,7 +1,19 @@
 const jwt = require("jsonwebtoken");
 
+/**
+ * Create middleware that authenticates requests using the HTTP-only token cookie.
+ * @param {string} jwtSecret Secret used to verify session tokens.
+ * @returns {import("express").RequestHandler}
+ */
 function createAuthenticateUser(jwtSecret) {
-    return (req, res, next) => {
+    /**
+     * Verify the request token, attach its claims to `req.user`, or send 401.
+     * @param {import("express").Request} req
+     * @param {import("express").Response} res
+     * @param {import("express").NextFunction} next
+     * @returns {void}
+     */
+    return function authenticateUser(req, res, next) {
         const token = req.cookies?.token;
 
         if (!token) {

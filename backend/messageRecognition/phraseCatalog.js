@@ -22,15 +22,32 @@ const canonicalKeyMap = new Map(
 );
 const aliasKeyMap = new Map();
 
+/**
+ * Classify a phrase after normalizing its punctuation and whitespace.
+ * @param {string} phrase
+ * @returns {string}
+ */
 function getIntent(phrase) {
     return classifyIntent(normaliseText(phrase));
 }
 
+/**
+ * Return the configured canonical response for a question or its broad intent.
+ * @param {string} phrase
+ * @returns {string|undefined}
+ */
 function getExpectedResponseKey(phrase) {
     return QUESTION_RESPONSE_KEYS[normaliseText(phrase)] ||
         INTENT_RESPONSE_KEYS[getIntent(phrase)];
 }
 
+/**
+ * Add an alias when it does not conflict with a canonical phrase or prior mapping.
+ * Invalid targets and conflicting aliases are reported and left unchanged.
+ * @param {string} phrase
+ * @param {string} requestedResponseKey
+ * @returns {void}
+ */
 function addAlias(phrase, requestedResponseKey) {
     const normalised = normaliseText(phrase);
 

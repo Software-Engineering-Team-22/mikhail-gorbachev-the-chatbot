@@ -4,11 +4,22 @@ const jwt = require("jsonwebtoken");
 const User = require("../../User.js");
 const createAuthenticateUser = require("./authenticateUser");
 
+/**
+ * Build authentication endpoints for account creation, session lookup, login, and logout.
+ * @param {string} jwtSecret Secret used to sign and verify session tokens.
+ * @returns {import("express").Router}
+ */
 function createAuthRouter(jwtSecret) {
     const router = express.Router();
     const authenticateUser = createAuthenticateUser(jwtSecret);
 
-    // Create accounts after validating credentials and hashing the password.
+    /**
+     * Validate registration input, hash the password, and create a user account.
+     * @route POST /register
+     * @param {import("express").Request} req
+     * @param {import("express").Response} res
+     * @returns {Promise<import("express").Response>}
+     */
     router.post("/register", async (req, res) => {
         try {
             const rawEmail = req.body?.email;
@@ -44,7 +55,13 @@ function createAuthRouter(jwtSecret) {
         }
     });
 
-    // Return the signed-in user's public profile for session restoration.
+    /**
+     * Return the authenticated user's public profile for session restoration.
+     * @route GET /auth/me
+     * @param {import("express").Request} req
+     * @param {import("express").Response} res
+     * @returns {Promise<import("express").Response>}
+     */
     router.get("/auth/me", authenticateUser, async (req, res) => {
         try {
             const user = await User.findById(req.user.userId).select("_id email");
@@ -64,7 +81,13 @@ function createAuthRouter(jwtSecret) {
         }
     });
 
-    // Check credentials and issue an HTTP-only session cookie.
+    /**
+     * Check credentials and issue a signed, HTTP-only session cookie.
+     * @route POST /login
+     * @param {import("express").Request} req
+     * @param {import("express").Response} res
+     * @returns {Promise<import("express").Response>}
+     */
     router.post("/login", async (req, res) => {
         try {
             const rawEmail = req.body?.email;
@@ -104,7 +127,13 @@ function createAuthRouter(jwtSecret) {
         }
     });
 
-    // Clear the session cookie when the user signs out.
+    /**
+     * Clear the session cookie and confirm that the user has logged out.
+     * @route POST /logout
+     * @param {import("express").Request} req
+     * @param {import("express").Response} res
+     * @returns {import("express").Response}
+     */
     router.post("/logout", (req, res) => {
         res.clearCookie("token", {
             httpOnly: true,

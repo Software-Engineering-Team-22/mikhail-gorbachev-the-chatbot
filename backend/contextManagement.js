@@ -3,11 +3,25 @@ const { classifyIntent } = require("./intentClassification");
 const FOLLOW_UP_PATTERNS = [
     /^(why|how|when|where|who|what)\??$/,
     /^(tell me more|explain more|go on)$/,
+    /^(okay|ok|alright|all right|sure|yes|yeah|yep|absolutely|continue)$/,
+    /^(and|is that all|is that everything|anything else|what else)\??$/,
     /^(what about|and what about)\b/,
     /^(why is that(?: important)?|how so|what do you mean)$/,
     /^(what happened next|and then what)$/,
     /^(can you explain|could you explain)$/,
     /^(why did you|how did you|what did you)\b/
+];
+
+const GENERIC_FOLLOW_UP_PROMPTS = [
+    /^(why|how|when|where|who|what)$/,
+    /^(tell me more|explain more|go on)$/,
+    /^(okay|ok|alright|all right|sure|yes|yeah|yep|absolutely|continue)$/,
+    /^(and|is that all|is that everything|anything else|what else)$/,
+    /^(what about|and what about)\b/,
+    /^(why is that(?: important)?|how so|what do you mean)$/,
+    /^(what happened next|and then what)$/,
+    /^(can you explain|could you explain)$/,
+    /^(why did you|how did you|what did you)$/
 ];
 
 const REFERENCE_WORDS =
@@ -17,6 +31,20 @@ const NEW_TOPIC_PATTERNS = [
     /^(hello|hi|hey|good morning|good afternoon)\b/,
     /^(bye|goodbye|see you)\b/
 ];
+
+/**
+ * Check whether a message is a generic cue to continue the active topic.
+ * @param {string} userMessage
+ * @returns {boolean}
+ */
+function isGenericFollowUp(userMessage) {
+    const message = userMessage
+        .toLowerCase()
+        .replace(/[?!.,]/g, "")
+        .trim();
+
+    return GENERIC_FOLLOW_UP_PROMPTS.some(pattern => pattern.test(message));
+}
 
 const TOPIC_BY_RESPONSE_KEY = {
     "who are you": "Mikhail Gorbachev",
@@ -112,12 +140,14 @@ function getContext(context) {
         previousResponseKey: null,
         previousResponse: null,
         pendingSuggestion: null,
+        lastSuggestedResponseKey: null,
+        completedTopicResponses: [],
         lastUpdated: null,
         ...(context && typeof context === "object" ? context : {})
     };
 }
 /**
- * Identify whether a message refers to the previous exchange rather than a new topic.
+ * Identify whether a message continues the previous exchange rather than starting a topic.
  * @param {string} userMessage
  * @param {object|null} context
  * @returns {{isFollowUp: boolean, type: string, previousTopic?: string|null, previousIntent?: string|null, previousResponseKey?: string|null, previousResponse?: string|null}}
@@ -158,6 +188,11 @@ function detectFollowUp(userMessage, context) {
     };
 }
 
+/**
+ * Resolve the most useful display topic from the current response key or intent.
+ * @param {object|null} context
+ * @returns {string|null}
+ */
 function getContextTopic(context) {
     const previousContext = getContext(context);
     const responseKey = previousContext.previousResponseKey;
@@ -169,6 +204,12 @@ function getContextTopic(context) {
         responseKey;
 }
 
+/**
+ * Find the curated answer for a follow-up kind, falling back to the current answer.
+ * @param {object|null} context
+ * @param {"why"|"how"|"tellMore"} kind
+ * @returns {string|null}
+ */
 function getFollowUpResponse(context, kind) {
     const previousContext = getContext(context);
     const intent = previousContext.currentIntent ||
@@ -205,6 +246,12 @@ function resolveReference(userMessage, context) {
     }
     if (/^(tell me more|explain more|go on)$/.test(message)) {
         return getFollowUpResponse(context, "tellMore") || userMessage;
+    }
+    if (/^(okay|ok|alright|all right|sure|yes|yeah|yep|absolutely|continue)$/.test(message)) {
+        return previousContext.previousResponseKey;
+    }
+    if (/^(and|is that all|is that everything|anything else|what else)$/.test(message)) {
+        return previousContext.previousResponseKey;
     }
     if (/^what do you mean$/.test(message)) {
         return previousContext.previousResponseKey;
@@ -278,6 +325,7 @@ function resetContext() {
 module.exports = {
     getContext,
     detectFollowUp,
+    isGenericFollowUp,
     resolveReference,
     updateContext,
     resetContext

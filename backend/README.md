@@ -65,7 +65,7 @@ Keep real secrets out of source control and use environment-specific values in d
 - Stores message history and conversation context in MongoDB.
 - Matches exact phrases, aliases, misspellings, and fuzzy wording.
 - Resolves short and pronoun-based follow-up questions from previous context.
-- Selects from probabilistic response variants.
+- Uses the first curated reply for a matched key, then delivers historical follow-ups in a fixed order. Short acknowledgements such as “okay” continue the current historical topic. Only exhausted historical topics get an exhaustion reply, which randomly suggests another available topic. Unmatched messages also receive a random topic offer.
 - Returns matching metadata, including intent, confidence, and follow-up details.
 - Serves images from `pictures/` and displays them when a selected response references one.
 
@@ -98,6 +98,7 @@ Chat requests use a JSON body such as:
 
 Successful chat responses include `reply`, `responseKey`, `classifiedIntent`, `confidence`, `isFollowUp`, and `followUpType`.
 Some responses also include `imageUrl` and `imageAlt`; these images are static backend assets and cannot be uploaded through the chat.
+Image files are stored in `backend/pictures/` and served at `/pictures/<filename>` from the backend, independent of the process's working directory. When the frontend and backend use different hosts, set `VITE_API_URL` in the frontend build environment to the backend's base URL (for example, `https://api.example.com`) so chat requests and images use the correct server.
 
 ## File Guide
 
@@ -133,7 +134,7 @@ Some responses also include `imageUrl` and `imageAlt`; these images are static b
 
 ### Response and Test Data
 
-- `responses.json` - Curated Gorbachev chatbot replies. Each response key contains one or more replies with probabilities and may reference an image in `pictures/`. Unknown matches use `default`.
+- `responses.json` - Curated Gorbachev chatbot replies. Each response key contains one or more reply variants; the first is used, and related follow-ups advance through the ordered topic sequences. Image fields use their served `/pictures/<filename>` URL. The files are stored in `backend/pictures/`. Unknown matches use `default`.
 - `test/messageRecognition.test.js` - Node test runner coverage for normalization, exact aliases, typo correction, follow-up context, intent routing, additional categories, and fallback behavior.
 
 ### Project Files

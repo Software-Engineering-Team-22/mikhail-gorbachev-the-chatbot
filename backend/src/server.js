@@ -19,8 +19,25 @@ const jwtSecret = process.env.JWT_SECRET || "development-only-change-this-secret
 
 mongoose
     .connect(mongoUri)
-    .then(() => console.log("MongoDB connected"))
-    .catch((error) => console.error("MongoDB connection failed:", error));
+    .then(logDatabaseConnected)
+    .catch(logDatabaseConnectionFailure);
+
+/**
+ * Log successful connection to the configured MongoDB database.
+ * @returns {void}
+ */
+function logDatabaseConnected() {
+    console.log("MongoDB connected");
+}
+
+/**
+ * Report a MongoDB connection failure without stopping the HTTP server startup.
+ * @param {Error} error
+ * @returns {void}
+ */
+function logDatabaseConnectionFailure(error) {
+    console.error("MongoDB connection failed:", error);
+}
 
 // Configure JSON bodies, cookie parsing, and credentialed frontend requests.
 const app = express();
@@ -33,7 +50,7 @@ app.use(cookieParser());
 app.use("/pictures", express.static(path.join(__dirname, "..", "pictures"), {
     dotfiles: "deny",
     index: false,
-    setHeaders: (res) => res.setHeader("X-Content-Type-Options", "nosniff")
+    setHeaders: setPictureResponseHeaders
 }));
 
 app.use("/api", createAuthRouter(jwtSecret));
@@ -42,6 +59,21 @@ app.use("/api", createChatRouter(jwtSecret));
 
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
+/**
+ * Add a defensive header to responses for backend-hosted picture assets.
+ * @param {import("express").Response} res
+ * @returns {void}
+ */
+function setPictureResponseHeaders(res) {
+    res.setHeader("X-Content-Type-Options", "nosniff");
+}
+
+/**
+ * Log the configured port after Express starts accepting requests.
+ * @returns {void}
+ */
+function logServerStarted() {
     console.log(`Server running on port ${PORT}`);
-});
+}
+
+app.listen(PORT, logServerStarted);

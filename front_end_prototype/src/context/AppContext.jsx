@@ -1,7 +1,10 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { titleFrom, uid } from '../utils'
 
-export const API_BASE_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/+$/, '')
+export const API_BASE_URL = (import.meta.env.DEV
+  ? ''
+  : import.meta.env.VITE_API_URL || window.location.origin
+).replace(/\/+$/, '')
 
 const AppContext = createContext(null)
 const STORAGE_KEY = 'converse-prototype-v1'

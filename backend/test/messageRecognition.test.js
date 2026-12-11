@@ -11,10 +11,12 @@ const { INTENT_MAP } = require("../intentClassification");
 const { normalisedKeyMap } = require("../messageRecognition/phraseCatalog");
 const responses = require("../responses.json");
 
+/** Check that normalization removes punctuation and collapses whitespace. */
 test("normalises punctuation and repeated whitespace", () => {
     assert.equal(normaliseText("  What is   Glasnost? "), "what is glasnost");
 });
 
+/** Check canonical phrases and configured aliases resolve to the same response. */
 test("matches canonical phrases and configured aliases", () => {
     assert.equal(
         findBestMatch("what is glasnost").responseKey,
@@ -26,6 +28,7 @@ test("matches canonical phrases and configured aliases", () => {
     );
 });
 
+/** Check a clear misspelling is corrected before matching. */
 test("corrects a clear typo and matches the corrected phrase", () => {
     assert.deepEqual(correctTypos("glasnos"), {
         correctedMessage: "glasnost",
@@ -37,6 +40,7 @@ test("corrects a clear typo and matches the corrected phrase", () => {
     );
 });
 
+/** Check a short follow-up uses the prior response to determine its topic. */
 test("uses prior response context to resolve a short follow-up", () => {
     const context = {
         previousQuestion: "what is glasnost",
@@ -49,6 +53,7 @@ test("uses prior response context to resolve a short follow-up", () => {
     assert.equal(match.followUpType, "short_follow_up");
 });
 
+/** Check pronouns in a follow-up are resolved against the preceding topic. */
 test("resolves pronouns to the previous topic and its follow-up answer", () => {
     const perestroikaContext = {
         previousQuestion: "what is perestroika",
@@ -69,6 +74,7 @@ test("resolves pronouns to the previous topic and its follow-up answer", () => {
     );
 });
 
+/** Check all curated intent phrases map to response keys with authored replies. */
 test("routes every curated intent phrase to an existing response", () => {
     for (const [phrase, intent] of Object.entries(INTENT_MAP)) {
         const key = normalisedKeyMap.get(normaliseText(phrase));
@@ -77,6 +83,7 @@ test("routes every curated intent phrase to an existing response", () => {
     }
 });
 
+/** Check key family and historical aliases map to their intended responses. */
 test("routes childhood questions to the family response, not birthplace", () => {
     assert.equal(
         normalisedKeyMap.get(normaliseText("where did you grow up")),
@@ -116,12 +123,14 @@ test("routes childhood questions to the family response, not birthplace", () => 
     );
 });
 
+/** Check several newer response categories are recognized correctly. */
 test("supports additional answer categories", () => {
     assert.equal(findBestMatch("were you a good leader").responseKey, "what was your leadership style");
     assert.equal(findBestMatch("what happened during the august coup").responseKey, "what happened during the august coup");
     assert.equal(findBestMatch("thank you").responseKey, "thank you");
 });
 
+/** Check every response image points to an existing backend asset with alt text. */
 test("responses with pictures reference files stored by the backend", () => {
     const pictureResponses = Object.entries(responses)
         .flatMap(([responseKey, variants]) =>
@@ -131,25 +140,30 @@ test("responses with pictures reference files stored by the backend", () => {
 
     assert.ok(pictureResponses.length > 0);
     for (const { responseKey, response } of pictureResponses) {
+        const imageFilename = response.image.match(
+            /^\/pictures\/([A-Za-z0-9_-]+\.(?:png|jpe?g|gif|webp|avif))$/i
+        )?.[1];
+        assert.ok(imageFilename, `Invalid picture URL for "${responseKey}": ${response.image}`);
         assert.ok(
-            fs.existsSync(path.join(__dirname, "../pictures", response.image)),
+            fs.existsSync(path.join(__dirname, "../pictures", imageFilename)),
             `Missing image for "${responseKey}": ${response.image}`
         );
         assert.ok(response.imageAlt, `Missing image description for "${responseKey}"`);
     }
 });
 
+/** Check the two slogan easter eggs retain their intended replies and pictures. */
 test("matches the two picture easter eggs to their responses", () => {
     const easterEggs = [
         {
             phrase: "war never changes",
             reply: "Indeed. Which is precisely why diplomacy matters.",
-            image: "fallout.jpg"
+            image: "/pictures/fallout.jpg"
         },
         {
             phrase: "workers of the world unite",
             reply: "A familiar slogan! Although I always believed reform required more than slogans.",
-            image: "propaganda.jpg"
+            image: "/pictures/propaganda.jpg"
         }
     ];
 
@@ -163,6 +177,7 @@ test("matches the two picture easter eggs to their responses", () => {
     }
 });
 
+/** Check an unrelated message falls back instead of matching a topic. */
 test("falls back for a message with no meaningful phrase match", () => {
     assert.equal(
         findBestMatch("xylophone meteorology").responseKey,

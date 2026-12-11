@@ -3,11 +3,22 @@ const mongoose = require("mongoose");
 const Conversation = require("../../Conversation.js");
 const createAuthenticateUser = require("./authenticateUser");
 
+/**
+ * Build authenticated CRUD endpoints scoped to the signed-in user's conversations.
+ * @param {string} jwtSecret Secret used by the authentication middleware.
+ * @returns {import("express").Router}
+ */
 function createConversationsRouter(jwtSecret) {
     const router = express.Router();
     const authenticateUser = createAuthenticateUser(jwtSecret);
 
-    // Conversation routes are authenticated and scoped to the current user.
+    /**
+     * List every conversation owned by the authenticated user.
+     * @route GET /conversations
+     * @param {import("express").Request} req
+     * @param {import("express").Response} res
+     * @returns {Promise<import("express").Response>}
+     */
     router.get("/conversations", authenticateUser, async (req, res) => {
         try {
             const conversations = await Conversation.find({ userId: req.user.userId });
@@ -17,6 +28,13 @@ function createConversationsRouter(jwtSecret) {
         }
     });
 
+    /**
+     * Create a conversation after validating its title, messages, and optional ID.
+     * @route POST /conversations
+     * @param {import("express").Request} req
+     * @param {import("express").Response} res
+     * @returns {Promise<import("express").Response>}
+     */
     router.post("/conversations", authenticateUser, async (req, res) => {
         try {
             const { id, title, messages } = req.body;
@@ -43,6 +61,13 @@ function createConversationsRouter(jwtSecret) {
         }
     });
 
+    /**
+     * List conversations only when the requested user ID matches the signed-in user.
+     * @route GET /conversations/user/:userId
+     * @param {import("express").Request} req
+     * @param {import("express").Response} res
+     * @returns {Promise<import("express").Response>}
+     */
     router.get("/conversations/user/:userId", authenticateUser, async (req, res) => {
         try {
             if (req.params.userId !== String(req.user.userId)) {
@@ -55,6 +80,13 @@ function createConversationsRouter(jwtSecret) {
         }
     });
 
+    /**
+     * Retrieve one conversation after validating its ID and ownership.
+     * @route GET /conversations/:id
+     * @param {import("express").Request} req
+     * @param {import("express").Response} res
+     * @returns {Promise<import("express").Response>}
+     */
     router.get("/conversations/:id", authenticateUser, async (req, res) => {
         try {
             if (!mongoose.isValidObjectId(req.params.id)) {
@@ -73,6 +105,13 @@ function createConversationsRouter(jwtSecret) {
         }
     });
 
+    /**
+     * Update an owned conversation's title and messages.
+     * @route PUT /conversations/:id
+     * @param {import("express").Request} req
+     * @param {import("express").Response} res
+     * @returns {Promise<import("express").Response>}
+     */
     router.put("/conversations/:id", authenticateUser, async (req, res) => {
         try {
             if (!mongoose.isValidObjectId(req.params.id)) {
@@ -96,6 +135,13 @@ function createConversationsRouter(jwtSecret) {
         }
     });
 
+    /**
+     * Delete an owned conversation and return an empty success response.
+     * @route DELETE /conversations/:id
+     * @param {import("express").Request} req
+     * @param {import("express").Response} res
+     * @returns {Promise<import("express").Response>}
+     */
     router.delete("/conversations/:id", authenticateUser, async (req, res) => {
         try {
             if (!mongoose.isValidObjectId(req.params.id)) {
