@@ -207,7 +207,7 @@
   gap: 14px;
 }
 
-/* server state icon: green = online, amber = checking, red = offline */
+/* server state icon: green = online, I'm not sure amber works because its always green or red... amber = checking, red = offline */
 .server-status {
   display: inline-flex;
   align-items: center;
