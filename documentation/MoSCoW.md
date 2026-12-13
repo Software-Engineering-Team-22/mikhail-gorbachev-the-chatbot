@@ -1,8 +1,10 @@
+## M – Must Have
+
 - **(NFK-27):** The system shall comply with the UK General Data Protection Regulation (UK GDPR) and the Data Protection Act 2018 when collecting, processing and storing personal data.
 - **(NFK-28):** The system shall only collect personal information necessary for the operation of the chatbot.
 - **(NFK-29):** The system shall obtain user consent before using non-essential cookies where legally required.
 - **(NFK-30):** The system shall comply with the applicable requirements of the European Union Artificial Intelligence Act (EU AI Act), Regulation (EU) 2024/1689.
-- **(NFK-6):** The system shall be accessible on any device used to interact with the it.
+- **(NFK-6):** The system shall be accessible on any device used to interact with it.
 - **(NFK-3):** The system shall be able to process and interpret standard ASCII characters and symbols within user inputs.
 - **(FK1):** The system shall provide a conversational interface that allows users to interact with the chatbot using English.
 - **(FK8):** The system shall process the message entered into the chat input field when the user selects the Send button.
