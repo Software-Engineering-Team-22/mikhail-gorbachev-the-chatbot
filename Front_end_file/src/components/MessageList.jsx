@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Avatar } from './Avatar'
+import MessagePicture from './MessagePicture'
 import { formatClock, formatDay, formatFull, formatWait, isSameDay } from '../utils'
 
 // "14:32" under a message. Hover it for the full date. AI replies also show how long they took.
@@ -22,7 +23,7 @@ function Meta({ message, responseMs }) {
   )
 }
 
-function Message({ message, responseMs }) {
+function Message({ message, responseMs, isLast }) {
   if (message.role === 'user') {
     return (
       <div className="msg msg--user">
@@ -42,6 +43,9 @@ function Message({ message, responseMs }) {
         <Avatar kind="gorbachev" size={32} />
         <div className="bubble bubble--ai">
           <p>{message.text}</p>
+          {message.imageUrl && (
+            <MessagePicture key={message.imageUrl} url={message.imageUrl} alt={message.imageAlt} keepInView={isLast} />
+          )}
         </div>
       </div>
       <Meta message={message} responseMs={responseMs} />
@@ -96,7 +100,7 @@ export default function MessageList({ messages, typing, typingSince }) {
         return (
           <div className="msg-group" key={m.id}>
             {startsNewDay && <DaySeparator iso={m.createdAt} />}
-            <Message message={m} responseMs={responseTime(messages, i)} />
+            <Message message={m} responseMs={responseTime(messages, i)} isLast={i === messages.length - 1} />
           </div>
         )
       })}
