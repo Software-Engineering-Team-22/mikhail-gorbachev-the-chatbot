@@ -1,9 +1,24 @@
 import { useState } from 'react'
 import { PersonIcon } from './Icons'
 
+const BASE = import.meta.env.BASE_URL
 const SOURCES = {
-  gorbachev: '/images/gorbachev.jpg',
-  user: '/images/user.png',
+  gorbachev: `${BASE}images/gorbachev.jpg`,
+  user: `${BASE}images/user.png`,
+}
+
+const store = new Map() // src -> { status, tries }
+const listeners = new Set()
+const subscribe = (fn) => { listeners.add(fn); return () => listeners.delete(fn) }
+const read = (src) => store.get(src) ?? { status: 'pending', tries: 0 }
+const write = (src, next) => { store.set(src, next); listeners.forEach((fn) => fn()) }
+
+const entry = useSyncExternalStore(subscribe, () => store.get(base) ?? PENDING)
+const onLoad = () => write(base, { status: 'ok', tries })
+const onError = () => {
+  const current = read(base)
+  if (current.status === 'ok') return
+  write(base, current.tries < 1 ? { status: 'pending', tries: current.tries + 1 } : { status: 'missing', tries: current.tries })
 }
 
 // Shows the real picture from /public/images when it exists, otherwise a stock person icon.
