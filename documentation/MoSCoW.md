@@ -46,16 +46,16 @@
 - **(NFK-4):** The system shall be able to respond up to 50 users at a time without the degradation of performance.
 - **(NFK-5):** The system shall remain operational under load of processing 50 concurrent messages a second.
 - **(FK18):** The system shall obtain explicit user consent before storing or accessing non-essential cookies where legally required.
+- **(FK12):** The system shall allow the user to login using their email address and password.
+- **(FK13):** The system shall allow the user to create a new profile using their email address and password.
+- **(FK14):** The system shall allow the user to reset their password through the log in interface.
+- **(NFK-20):** The system shall validate user input to prevent malicious code or scripts from being executed.
 
 ## W – Won't Have
 
 - **(NFK-25):** The system shall ensure that software dependencies and components are regularly updated to address known security vulnerabilities.
-- **(FK12):** The system shall allow the user to login using their email address and password.
-- **(FK13):** The system shall allow the user to create a new profile using their email address and password.
-- **(FK14):** The system shall allow the user to reset their password through the log in interface.
 - **(NFK-15):** The system shall maintain an availability of at least 99% over each 7-day period.
 - **(NFK-9):** During any unscheduled maintenance hours the system shall go back online within 12 hours.
 - **(NFK-18):** The system shall require authorised maintenance personnel to complete two-factor authentication before granting access to administrative functionality.
-- **(NFK-20):** The system shall validate user input to prevent malicious code or scripts from being executed.
 - **(NFK-21):** The system shall implement protection against common web application vulnerabilities.
 - **(NFK-24):** The system shall restrict modifications to the chatbot's knowledge base to authorised personnel.
