@@ -1,5 +1,6 @@
 import { forwardRef } from 'react'
 import { Avatar } from './Avatar'
+import { API_BASE_URL } from '../context/AppContext'
 
 function Message({ message }) {
   if (message.role === 'user') {
@@ -16,6 +17,14 @@ function Message({ message }) {
     <div className="msg msg--ai">
       <Avatar kind="gorbachev" size={32} />
       <div className="bubble bubble--ai">
+        {message.imageUrl && (
+          <img
+            className="message__picture"
+            src={`${API_BASE_URL}${message.imageUrl}`}
+            alt={message.imageAlt || 'Historical image'}
+            loading="lazy"
+          />
+        )}
         <p>{message.text}</p>
       </div>
     </div>

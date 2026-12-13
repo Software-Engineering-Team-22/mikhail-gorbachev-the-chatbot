@@ -14,7 +14,9 @@ npm install
 npm run dev
 ```
 
-The backend listens on port 5000. Then open the URL Vite prints. The frontend sends chat requests through the Vite `/api` proxy.
+The backend listens on port 5000. Then open the URL Vite prints. In development, the frontend sends both API requests and picture requests through Vite's proxy to the backend server.
+
+For a frontend and backend running on different machines, set `VITE_API_URL` to the backend base URL (for example, `https://api.example.com`). In development, this configures Vite's `/api` and `/pictures` proxies; in production, it configures the frontend's API and picture URLs. The backend serves pictures from its `backend/pictures/` directory at `/pictures/<filename>`. Without this setting, production expects the frontend and backend to share an origin.
 
 ## What works
 
