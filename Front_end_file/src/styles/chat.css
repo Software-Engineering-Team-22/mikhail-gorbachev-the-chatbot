@@ -190,6 +190,13 @@
 .chat-header__btn:hover {
   background: var(--sand);
 }
+
+/* a grid item stretches to its whole column by default, which made the hover/focus highlight
+   run across the header: keep each button as wide as its own content */
+.chat-header > .chat-header__btn {
+  justify-self: start;
+}
+
 .chat-header__character {
   padding: 4px 8px;
 }
