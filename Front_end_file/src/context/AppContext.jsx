@@ -24,6 +24,15 @@ function mapConversation(conversation) {
   }
 }
 
+const PICTURE_PATH = /^\/pictures\/[A-Za-z0-9_-]+\.(?:png|jpe?g|gif|webp|avif)$/i
+function pictureFields(data) {
+  if (typeof data?.imageUrl !== 'string' || !PICTURE_PATH.test(data.imageUrl)) return {}
+  return {
+    imageUrl: data.imageUrl,
+    imageAlt: typeof data.imageAlt === 'string' && data.imageAlt.trim() ? data.imageAlt : 'Historical image',
+  }
+}
+
 // Create the conversation ID in advance so the route can open it immediately.
 function getMongoId() {
   const bytes = crypto.getRandomValues(new Uint8Array(12))
@@ -341,7 +350,8 @@ export function AppProvider({ children }) {
         assistantMessage = {
           id: uid(),
           role: 'ai',
-          text: "Sorry, I couldn't get a response. Please try again.",
+          text: data.reply,
+          ...pictureFields(data), 
           createdAt: new Date().toISOString(),
         }
       }
