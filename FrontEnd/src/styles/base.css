@@ -153,8 +153,20 @@ a {
   justify-content: center;
   flex: none;
   border-radius: 50%;
-  object-fit: cover;
   overflow: hidden;
+  position: relative;
+}
+/* the picture sits on top of the stock icon and fades in once it has loaded */
+.avatar__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+.avatar__img--ready {
+  opacity: 1;
 }
 
 /* stock icon shown until a real picture is added to public/images */
