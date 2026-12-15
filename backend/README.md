@@ -34,6 +34,17 @@ The default server address is `http://localhost:5000`.
 
 Use `npm test` to run the Node test runner suite.
 
+## JSDoc documentation
+
+Backend source files use JSDoc module and function comments. Generate the complete frontend and backend documentation from the repository root:
+
+```bash
+npm install
+npm run docs
+```
+
+Open `docs/index.html` after the build. JSDoc configuration includes `frontend/src` and `backend`.
+
 ## Environment Variables
 
 Create or update `backend/.env` with:

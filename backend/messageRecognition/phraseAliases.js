@@ -1,3 +1,7 @@
+/**
+ * @module backend/messageRecognition/phraseAliases
+ * @description Curated alternate phrases for canonical response keys.
+ */
 module.exports = {
     "tell me about your family": [
         "what was your family like",

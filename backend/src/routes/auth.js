@@ -1,3 +1,7 @@
+/**
+ * @module backend/src/routes/auth
+ * @description Express routes for registration, login, logout, and sessions.
+ */
 const express = require("express");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
@@ -7,7 +11,7 @@ const createAuthenticateUser = require("./authenticateUser");
 /**
  * Build authentication endpoints for account creation, session lookup, login, and logout.
  * @param {string} jwtSecret Secret used to sign and verify session tokens.
- * @returns {import("express").Router}
+ * @returns {Object} Express router.
  */
 function createAuthRouter(jwtSecret) {
     const router = express.Router();
@@ -16,9 +20,9 @@ function createAuthRouter(jwtSecret) {
     /**
      * Validate registration input, hash the password, and create a user account.
      * @route POST /register
-     * @param {import("express").Request} req
-     * @param {import("express").Response} res
-     * @returns {Promise<import("express").Response>}
+     * @param {Object} req Express request.
+     * @param {Object} res Express response.
+     * @returns {Promise}
      */
     router.post("/register", async (req, res) => {
         try {
@@ -58,9 +62,9 @@ function createAuthRouter(jwtSecret) {
     /**
      * Return the authenticated user's public profile for session restoration.
      * @route GET /auth/me
-     * @param {import("express").Request} req
-     * @param {import("express").Response} res
-     * @returns {Promise<import("express").Response>}
+     * @param {Object} req Express request.
+     * @param {Object} res Express response.
+     * @returns {Promise}
      */
     router.get("/auth/me", authenticateUser, async (req, res) => {
         try {
@@ -84,9 +88,9 @@ function createAuthRouter(jwtSecret) {
     /**
      * Check credentials and issue a signed, HTTP-only session cookie.
      * @route POST /login
-     * @param {import("express").Request} req
-     * @param {import("express").Response} res
-     * @returns {Promise<import("express").Response>}
+     * @param {Object} req Express request.
+     * @param {Object} res Express response.
+     * @returns {Promise}
      */
     router.post("/login", async (req, res) => {
         try {
@@ -130,9 +134,9 @@ function createAuthRouter(jwtSecret) {
     /**
      * Clear the session cookie and confirm that the user has logged out.
      * @route POST /logout
-     * @param {import("express").Request} req
-     * @param {import("express").Response} res
-     * @returns {import("express").Response}
+     * @param {Object} req Express request.
+     * @param {Object} res Express response.
+     * @returns {Object} Express response.
      */
     router.post("/logout", (req, res) => {
         res.clearCookie("token", {

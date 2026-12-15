@@ -1,3 +1,7 @@
+/**
+ * @module backend/src/routes/chat
+ * @description Chat API route and historical response selection logic.
+ */
 const express = require("express");
 const mongoose = require("mongoose");
 const responses = require("../../responses.json");
@@ -162,7 +166,7 @@ const chooseRandomSuggestion = (suggestions) =>
  * @param {string} responseKey
  * @param {string} message
  * @param {object} context
- * @returns {{responseKey: string, completedTopicResponses: string[]}|null}
+ * @returns {Object|null} Resolved response sequence details.
  */
 const resolveOrderedResponse = (responseKey, message, context) => {
     const sequence = getTopicSequence(responseKey);
@@ -207,7 +211,7 @@ const getSuggestedTopic = (responseKey) =>
  * Randomly choose a suggested historical topic different from the current one.
  * @param {string|null} currentResponseKey
  * @param {string|null} previousSuggestionKey
- * @returns {{suggestion: string, reply: string}|null}
+ * @returns {Object|null} Suggested topic details.
  */
 const getAlternativeSuggestion = (currentResponseKey, previousSuggestionKey) => {
     const currentSequence = currentResponseKey
@@ -226,7 +230,7 @@ const getAlternativeSuggestion = (currentResponseKey, previousSuggestionKey) => 
 /**
  * Expose a validated backend-served image URL and its accessible description.
  * @param {object} response
- * @returns {{imageUrl?: string, imageAlt?: string}}
+ * @returns {Object} Response image details.
  */
 const getImageDetails = (response) => {
     if (typeof response.image !== "string" || !/^\/pictures\/[A-Za-z0-9_-]+\.(?:png|jpe?g|gif|webp|avif)$/i.test(response.image)) {
@@ -242,7 +246,7 @@ const getImageDetails = (response) => {
 /**
  * Create the chat router and its request-scoped response helpers.
  * @param {string} jwtSecret Secret used by authentication middleware.
- * @returns {import("express").Router}
+ * @returns {Object} Express router.
  */
 function createChatRouter(jwtSecret) {
     const router = express.Router();
@@ -355,18 +359,7 @@ function createChatRouter(jwtSecret) {
      * Resolve one message into a reply and an updated context object.
      * @param {string} message
      * @param {object|null} [context=null]
-     * @returns {{
-     *   reply: string,
-     *   responseKey: string,
-     *   classifiedIntent: string,
-     *   confidence: number,
-     *   isFollowUp: boolean,
-     *   followUpType: string,
-     *   context: object,
-     *   imageUrl?: string,
-     *   imageAlt?: string,
-     *   suggestedResponseKey?: string
-     * }}
+     * @returns {Object} Reply data and updated conversation context.
      */
     const replyToMessage = (message, context = null) => {
         const currentContext = {
@@ -520,9 +513,9 @@ function createChatRouter(jwtSecret) {
     // Guest conversations are stateless between requests; context is supplied by the client.
     /**
      * Validate a chat request, reply for guests, or load and save an owned conversation.
-     * @param {import("express").Request} req
-     * @param {import("express").Response} res
-     * @returns {Promise<import("express").Response|void>}
+     * @param {Object} req Express request.
+     * @param {Object} res Express response.
+     * @returns {Promise}
      */
     router.post("/chat", async (req, res) => {
         try {
@@ -547,7 +540,7 @@ function createChatRouter(jwtSecret) {
 
             /**
              * Load the authenticated conversation, save its new context, and send the reply.
-             * @returns {Promise<import("express").Response|void>}
+             * @returns {Promise}
              */
             return authenticateUser(req, res, async () => {
                 try {

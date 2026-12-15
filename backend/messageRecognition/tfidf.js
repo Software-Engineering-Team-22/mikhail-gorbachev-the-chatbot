@@ -1,3 +1,7 @@
+/**
+ * @module backend/messageRecognition/tfidf
+ * @description TF-IDF vector construction and cosine-similarity ranking.
+ */
 const { phraseEntries } = require("./phraseCatalog");
 const { tokenise } = require("./textProcessing");
 
@@ -104,7 +108,7 @@ const responseVectors = documents.map(document => ({
 /**
  * Score phrase catalog entries and keep the strongest alias for each response.
  * @param {string} message
- * @returns {Array<{intent: string, matchedPhrase: string, score: number}>}
+ * @returns {Array<Object>} Ranked response matches.
  */
 function rankMatches(message) {
     if (typeof message !== "string" || !message.trim()) {

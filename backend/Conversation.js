@@ -1,4 +1,8 @@
 
+/**
+ * @module backend/Conversation
+ * @description Mongoose model for saved chat conversations.
+ */
 const mongoose = require("mongoose");
 
 const conversationSchema = new mongoose.Schema({

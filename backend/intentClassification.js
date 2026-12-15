@@ -1,3 +1,7 @@
+/**
+ * @module backend/intentClassification
+ * @description Maps response keys to broad conversational intent categories.
+ */
 
 const INTENT_MAP = {
 

@@ -1,3 +1,7 @@
+/**
+ * @module backend/src/routes/conversations
+ * @description Express routes for owned conversation CRUD operations.
+ */
 const express = require("express");
 const mongoose = require("mongoose");
 const Conversation = require("../../Conversation.js");
@@ -6,7 +10,7 @@ const createAuthenticateUser = require("./authenticateUser");
 /**
  * Build authenticated CRUD endpoints scoped to the signed-in user's conversations.
  * @param {string} jwtSecret Secret used by the authentication middleware.
- * @returns {import("express").Router}
+ * @returns {Object} Express router.
  */
 function createConversationsRouter(jwtSecret) {
     const router = express.Router();
@@ -15,9 +19,9 @@ function createConversationsRouter(jwtSecret) {
     /**
      * List every conversation owned by the authenticated user.
      * @route GET /conversations
-     * @param {import("express").Request} req
-     * @param {import("express").Response} res
-     * @returns {Promise<import("express").Response>}
+     * @param {Object} req Express request.
+     * @param {Object} res Express response.
+     * @returns {Promise}
      */
     router.get("/conversations", authenticateUser, async (req, res) => {
         try {
@@ -31,9 +35,9 @@ function createConversationsRouter(jwtSecret) {
     /**
      * Create a conversation after validating its title, messages, and optional ID.
      * @route POST /conversations
-     * @param {import("express").Request} req
-     * @param {import("express").Response} res
-     * @returns {Promise<import("express").Response>}
+     * @param {Object} req Express request.
+     * @param {Object} res Express response.
+     * @returns {Promise}
      */
     router.post("/conversations", authenticateUser, async (req, res) => {
         try {
@@ -64,9 +68,9 @@ function createConversationsRouter(jwtSecret) {
     /**
      * List conversations only when the requested user ID matches the signed-in user.
      * @route GET /conversations/user/:userId
-     * @param {import("express").Request} req
-     * @param {import("express").Response} res
-     * @returns {Promise<import("express").Response>}
+     * @param {Object} req Express request.
+     * @param {Object} res Express response.
+     * @returns {Promise}
      */
     router.get("/conversations/user/:userId", authenticateUser, async (req, res) => {
         try {
@@ -83,9 +87,9 @@ function createConversationsRouter(jwtSecret) {
     /**
      * Retrieve one conversation after validating its ID and ownership.
      * @route GET /conversations/:id
-     * @param {import("express").Request} req
-     * @param {import("express").Response} res
-     * @returns {Promise<import("express").Response>}
+     * @param {Object} req Express request.
+     * @param {Object} res Express response.
+     * @returns {Promise}
      */
     router.get("/conversations/:id", authenticateUser, async (req, res) => {
         try {
@@ -108,9 +112,9 @@ function createConversationsRouter(jwtSecret) {
     /**
      * Update an owned conversation's title and messages.
      * @route PUT /conversations/:id
-     * @param {import("express").Request} req
-     * @param {import("express").Response} res
-     * @returns {Promise<import("express").Response>}
+     * @param {Object} req Express request.
+     * @param {Object} res Express response.
+     * @returns {Promise}
      */
     router.put("/conversations/:id", authenticateUser, async (req, res) => {
         try {
@@ -138,9 +142,9 @@ function createConversationsRouter(jwtSecret) {
     /**
      * Delete an owned conversation and return an empty success response.
      * @route DELETE /conversations/:id
-     * @param {import("express").Request} req
-     * @param {import("express").Response} res
-     * @returns {Promise<import("express").Response>}
+     * @param {Object} req Express request.
+     * @param {Object} res Express response.
+     * @returns {Promise}
      */
     router.delete("/conversations/:id", authenticateUser, async (req, res) => {
         try {

@@ -1,3 +1,7 @@
+/**
+ * @module backend/messageRecognition/config
+ * @description Recognition thresholds and message-to-response mappings.
+ */
 module.exports = {
     // Curated exact phrases bypass these conservative fuzzy-match thresholds.
     MIN_TFIDF_SCORE: 0.30,

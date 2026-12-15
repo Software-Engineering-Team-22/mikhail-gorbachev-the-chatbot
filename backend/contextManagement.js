@@ -1,3 +1,7 @@
+/**
+ * @module backend/contextManagement
+ * @description Conversation context, follow-up, and reference resolution helpers.
+ */
 const { classifyIntent } = require("./intentClassification");
 
 const FOLLOW_UP_PATTERNS = [
@@ -150,7 +154,7 @@ function getContext(context) {
  * Identify whether a message continues the previous exchange rather than starting a topic.
  * @param {string} userMessage
  * @param {object|null} context
- * @returns {{isFollowUp: boolean, type: string, previousTopic?: string|null, previousIntent?: string|null, previousResponseKey?: string|null, previousResponse?: string|null}}
+ * @returns {Object} Follow-up details for the current exchange.
  */
 function detectFollowUp(userMessage, context) {
     const previousContext = getContext(context);

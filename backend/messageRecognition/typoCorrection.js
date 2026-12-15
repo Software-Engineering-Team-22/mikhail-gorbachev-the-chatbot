@@ -1,3 +1,7 @@
+/**
+ * @module backend/messageRecognition/typoCorrection
+ * @description Suggests and applies unambiguous typo corrections.
+ */
 const {
     MIN_CORRECTION_SCORE,
     MIN_CORRECTION_MARGIN
@@ -61,7 +65,7 @@ function suggestCorrection(word) {
 /**
  * Correct eligible misspellings in a message and report each replacement.
  * @param {string} text
- * @returns {{correctedMessage: string, corrections: Array<{original: string, corrected: string}>}}
+ * @returns {Object} Corrected text and applied correction details.
  */
 function correctTypos(text) {
     if (typeof text !== "string") {
