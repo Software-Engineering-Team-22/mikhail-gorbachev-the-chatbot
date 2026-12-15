@@ -1,4 +1,9 @@
 /**
+ * @module backend/messageRecognition/textProcessing
+ * @description Text normalization and fuzzy string matching utilities.
+ */
+
+/**
  * Normalize text so phrase matching ignores punctuation and repeated spaces.
  * @param {string} text
  * @returns {string}

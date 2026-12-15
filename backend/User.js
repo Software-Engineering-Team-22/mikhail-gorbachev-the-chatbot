@@ -1,3 +1,7 @@
+/**
+ * @module backend/User
+ * @description Mongoose model for authenticated users.
+ */
 const mongoose = require("mongoose");
 
 const userSchema = new mongoose.Schema({

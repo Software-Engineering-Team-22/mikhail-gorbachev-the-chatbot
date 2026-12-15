@@ -1,3 +1,7 @@
+/**
+ * @module backend/messageRecognition/phraseCatalog
+ * @description Builds canonical phrases, aliases, and recognition vocabulary.
+ */
 const responses = require("../responses.json");
 const { INTENT_MAP, classifyIntent } = require("../intentClassification");
 const {

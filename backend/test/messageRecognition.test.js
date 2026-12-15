@@ -1,3 +1,7 @@
+/**
+ * @module backend/test/messageRecognition.test
+ * @description Tests message normalization, matching, and follow-up behavior.
+ */
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");

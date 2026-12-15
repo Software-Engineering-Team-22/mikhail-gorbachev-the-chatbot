@@ -1,3 +1,7 @@
+/**
+ * @module backend/src/server
+ * @description Starts the Express API and connects to MongoDB.
+ */
 const express = require("express");
 const cors = require("cors");
 const mongoose = require("mongoose");
@@ -61,7 +65,7 @@ const PORT = process.env.PORT || 5000;
 
 /**
  * Add a defensive header to responses for backend-hosted picture assets.
- * @param {import("express").Response} res
+ * @param {Object} res Express response.
  * @returns {void}
  */
 function setPictureResponseHeaders(res) {

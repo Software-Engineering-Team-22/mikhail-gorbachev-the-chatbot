@@ -1,3 +1,7 @@
+/**
+ * @module backend/messageRecognition/index
+ * @description Coordinates normalization, matching, typo correction, and ranking.
+ */
 const { classifyIntent } = require("../intentClassification");
 const { detectFollowUp, resolveReference } = require("../contextManagement");
 const {
@@ -23,17 +27,7 @@ const {
  * Weak or ambiguous matches resolve to the default response.
  * @param {string} userMessage
  * @param {object|null} [context=null] Previous conversation context.
- * @returns {{
- *   intent: string,
- *   responseKey: string,
- *   classifiedIntent: string,
- *   confidence: number,
- *   matchedPhrase: string|null,
- *   isFollowUp: boolean,
- *   followUpType: string,
- *   correctedMessage?: string,
- *   corrections?: Array<{original: string, corrected: string}>
- * }}
+ * @returns {Object} Recognition result with match metadata.
  */
 function findBestMatch(userMessage, context = null) {
     if (typeof userMessage !== "string") {

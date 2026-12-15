@@ -1,0 +1,24 @@
+{
+  "name": "mikhail-gorbachev-the-chatbot",
+  "version": "1.0.0",
+  "description": "An interactive, web-based chatbot application that allows users to engage in simulated conversations with historical figures, beginning with **Mikhail Gorbachev**, the last leader of the Soviet Union.",
+  "main": "index.js",
+  "scripts": {
+    "docs": "jsdoc -c jsdoc.json"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Software-Engineering-Team-22/mikhail-gorbachev-the-chatbot.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Software-Engineering-Team-22/mikhail-gorbachev-the-chatbot/issues"
+  },
+  "homepage": "https://github.com/Software-Engineering-Team-22/mikhail-gorbachev-the-chatbot#readme",
+  "devDependencies": {
+    "jsdoc": "^4.0.5"
+  }
+}

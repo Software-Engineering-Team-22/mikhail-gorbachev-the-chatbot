@@ -6,11 +6,35 @@ The application provides an engaging and accessible way to explore history throu
 
 By combining conversational AI with historical context, the platform offers an entertaining and interactive approach to learning about the past.
 
+## Architecture
+
+```text
+Browser / React (frontend/src)
+        |
+        | Vite /api proxy or VITE_API_URL
+        v
+Express API (backend/src)
+        |
+        +--> MongoDB/Mongoose: users and conversations
+        |
+        +--> Message recognition and historical response matching
+```
+
+Key documented modules include:
+
+- {@link module:frontend/src/App|App}: top-level client routes and application shell.
+- {@link module:frontend/src/context/AppContext|AppContext}: shared frontend state and conversation operations.
+- {@link module:frontend/src/pages/ChatPage|ChatPage}: the main chat interface.
+- {@link module:backend/src/server|server}: Express startup and middleware configuration.
+- {@link module:backend/src/routes/chat|chat routes}: chat request handling and response selection.
+- {@link module:backend/src/routes/auth|authentication routes}: registration, login, logout, and session checks.
+- {@link module:backend/src/routes/conversations|conversation routes}: saved conversation CRUD operations.
+
 ## Getting Started
 
 ### Prerequisites
 
-Make sure you have Node.js and npm installed.
+Make sure you have Node.js and npm installed. The backend also needs MongoDB or a MongoDB Atlas connection string.
 
 ### Running the Application
 
@@ -37,6 +61,19 @@ npm run dev
 The backend runs on port `5000`. Once the frontend has started, open the URL provided by Vite in your browser.
 
 The frontend communicates with the backend through Vite's `/api` proxy.
+
+## Generating API Documentation
+
+From the repository root, install the documentation dependency and build the JSDoc site:
+
+```bash
+npm install
+npm run docs
+```
+
+The generated documentation is written to `docs/`. Open `docs/index.html` in a browser.
+
+JSDoc sources are configured in `jsdoc.json` and include both `frontend/src` and `backend`.
 
 ## Features
 

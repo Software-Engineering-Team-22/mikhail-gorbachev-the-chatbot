@@ -1,3 +1,7 @@
+/**
+ * @module backend/test/chatSuggestions.test
+ * @description Tests chat route topic suggestions and response behavior.
+ */
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const express = require("express");
@@ -424,7 +428,7 @@ test("chat replies progress through a topic and then report exhaustion", async (
     /**
      * Send a guest message while carrying forward the stateless conversation context.
      * @param {string} message
-     * @returns {Promise<object>}
+     * @returns {Promise}
      */
     const ask = async (message) => {
         const response = await fetch(`http://127.0.0.1:${server.address().port}/api/chat`, {
